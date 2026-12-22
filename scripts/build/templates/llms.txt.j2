@@ -1,0 +1,71 @@
+# {{ copy.meta.imageTitle }}
+
+> {{ catalog.site.description }}
+
+- URL: {{ origin }}/
+- Author: {{ copy.author.name }} ({{ origin }}/about/, {{ catalog.contact.telegramUrl }})
+- Start guide: {{ origin }}/start/
+- Courses hub: {{ origin }}/courses/
+- Lessons hub: {{ origin }}/lessons/
+- {{ copy.corpus.articles }} — {{ origin }}/articles/
+- Initiations hub: {{ origin }}/initiations/
+- Daily practices hub: {{ origin }}/practices/
+- FAQ: {{ origin }}/faq/
+- Contact: {{ origin }}/contact/
+- Interactive body-system test: {{ origin }}/test-sistemy-tela/
+- Sitemap: {{ origin }}/sitemap.xml
+- Humans: {{ origin }}/humans.txt
+- Full AI corpus: {{ origin }}/llms-full.txt
+- Remote MCP: {{ mcp_url }}
+- MCP Server Card: {{ origin }}/.well-known/mcp/server-card.json
+
+## {{ copy.corpus.theory }}
+{% for article in articles %}
+- [{{ article.title }}]({{ article.pageUrl }}) — {{ article.summary }}
+{%- endfor %}
+
+## {{ copy.corpus.keyTopics }}
+
+- [{{ copy.corpus.fascia }}]({{ origin }}/lessons/fastsii-i-slepye-zony/) — {{ copy.corpus.fascia2 }} [{{ copy.corpus.fascia3 }}]({{ origin }}/initiations/ustranenie-slepyh-zon/).
+- [{{ copy.corpus.breath }}]({{ origin }}/practices/bystryy-vozvrat-v-balans/) — {{ copy.corpus.breath2 }}
+- [{{ copy.corpus.nerves }}]({{ origin }}/lessons/nervnaya-sistema/) — {{ copy.corpus.nerves2 }} [{{ copy.corpus.nerves3 }}]({{ origin }}/initiations/garmonizatsiya-nervnoy-sistemy/).
+- [{{ copy.corpus.energy }}]({{ origin }}/lessons/energeticheskie-tsentry/) — {{ copy.corpus.energy2 }}
+- [{{ copy.corpus.meridians }}]({{ origin }}/lessons/meridiany/) — {{ copy.corpus.meridians2 }}
+
+## {{ copy.corpus.courses }} ({{ catalog.courses|length }})
+
+{% for course in catalog.courses -%}
+{{ "\n" if not loop.first }}- [{{ course.title }}]({{ course.url }}) — {{ course.summary }}
+{%- endfor %}
+
+## {{ copy.corpus.lessons }} ({{ catalog.lessons|length }})
+
+{% for lesson in catalog.lessons -%}
+{% set guide = lessonGuides[lesson.slug] or {} -%}
+{{ "\n" if not loop.first }}- [{{ lesson.title }} ({{ lesson.badge }})]({{ lesson.pageUrl }}) — {{ (guide.answerFirst or lesson.summary)|brief(190) }}
+{%- endfor %}
+
+## {{ copy.corpus.relationships }} ({{ extraCourseLessons|length }})
+
+{% for lesson in extraCourseLessons -%}
+{{ "\n" if not loop.first }}- [{{ lesson.title }} ({{ lesson.badge }})]({{ origin }}/lessons/{{ lesson.slug }}/) — {{ lesson.answerFirst|brief(190) }}
+{%- endfor %}
+
+## {{ copy.corpus.diagnostics }}
+
+- [{{ copy.corpus.river }}]({{ origin }}/courses/cherez-otnosheniya/) — 3 {{ copy.corpus.river2 }}
+- [{{ copy.corpus.zoom }}]({{ origin }}/courses/#zoom-meetings) — {{ copy.corpus.zoom2 }}
+
+## {{ copy.corpus.initiations }} ({{ allInitiations|length }})
+
+{% for item in allInitiations -%}
+{% set guide = initiationGuides[item.slug] or {} -%}
+{{ "\n" if not loop.first }}- [{{ item.title }} ({{ item.meta }})]({{ item.pageUrl }}){% if guide.answerFirst %} — {{ guide.answerFirst|brief(160) }}{% endif %}
+{%- endfor %}
+
+## {{ copy.corpus.practices }} ({{ catalog.dailyPractices|length }})
+
+{% for practice in catalog.dailyPractices -%}
+{% set guide = practiceGuides[practice.slug] or {} -%}
+{{ "\n" if not loop.first }}- [{{ practice.title }} ({{ practice.number }})]({{ practice.pageUrl }}) — {{ (guide.answerFirst or practice.description)|brief(170) }}
+{%- endfor %}

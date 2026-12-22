@@ -1,0 +1,206 @@
+{% macro bullets(items) -%}
+{% for item in items -%}
+{{ "\n" if not loop.first }}- {{ item }}
+{%- endfor %}
+{%- endmacro -%}
+
+{% macro steps(items, indent="") -%}
+{% for step in items -%}
+{{ "\n" if not loop.first }}{{ indent }}{{ loop.index }}. {{ step.name }}: {{ step.text }}
+{%- endfor %}
+{%- endmacro -%}
+
+{% macro faq(items) -%}
+{% if items %}
+{{ copy.corpus.faq }}
+{% for item in items -%}
+{{ "\n" if not loop.first }}- {{ item.question }} — {{ item.answer }}
+{%- endfor %}
+{%- endif %}
+{%- endmacro -%}
+
+{% macro lesson_link(lesson, url) -%}
+- {{ lesson.badge }}: {{ lesson.title }} — {{ url }}
+{%- endmacro -%}
+
+{% macro introduction(guide, url) -%}
+### {{ guide.h1Title }}
+- URL: {{ url }}
+- {{ copy.corpus.brief }} {{ guide.answerFirst }}
+{%- endmacro -%}
+
+{% macro outcomes(guide) -%}
+{{ copy.corpus.benefits }}
+{{ bullets(guide.benefits) }}{{ faq(guide.faq) }}
+{%- endmacro -%}
+
+{{ guideMd }}
+
+## {{ copy.corpus.articleTheory }}
+
+{{ origin }}/articles/
+{% for article in articles %}
+### {{ article.title }}
+
+{{ article.pageUrl }}
+
+{{ article.lead }}
+{% for section in article.sections %}
+#### {{ section.title }}
+{% for paragraph in section.paragraphs %}
+{{ paragraph }}
+{% endfor -%}
+{% endfor %}
+#### {{ article.exercise.title }}
+
+{{ article.exercise.text }}
+
+{{ copy.corpus.materials }}
+{% for link in article.links %}
+- [{{ link.title }}]({{ origin }}{{ link.url }})
+{%- endfor %}
+{% endfor %}
+## {{ copy.corpus.courseFormats }}
+
+{% for course in catalog.courses -%}
+{{ "\n\n" if not loop.first }}### {{ course.title }}
+- URL: {{ course.url }}
+- {{ copy.corpus.summary }} {{ course.summary }}
+- {{ copy.corpus.format }} {{ course.format }}
+- {{ copy.corpus.payment }} {{ course.paymentNote }}
+{%- endfor %}
+
+## {{ copy.corpus.canonical }}
+
+{% for lesson in catalog.lessons -%}
+{{ "\n" if not loop.first }}{{ lesson_link(lesson, lesson.pageUrl) }}
+{%- endfor %}
+{% for lesson in extraCourseLessons -%}
+{{ "\n" if not loop.first }}{{ lesson_link(lesson, origin ~ "/lessons/" ~ lesson.slug ~ "/") }}
+{%- endfor %}
+{% for item in allInitiations -%}
+{{ "\n" if not loop.first }}- {{ copy.corpus.initiation }} «{{ item.title }}» ({{ item.meta }}) — {{ item.pageUrl }}
+{%- endfor %}
+{% for practice in catalog.dailyPractices -%}
+{% set how = howTo[practice.slug] or {} -%}
+{{ "\n" if not loop.first }}- {{ copy.corpus.practice }} {{ practice.number }}: {{ practice.title }} — {{ practice.pageUrl }}
+  {{ practice.description }}
+{{ steps(how.steps, "  ") }}
+{%- endfor %}
+
+## {{ copy.corpus.lessonGuides }}
+
+{% for lesson in catalog.lessons -%}
+{% set guide = lessonGuides[lesson.slug] -%}
+{{ "\n\n" if not loop.first }}
+{%- if guide -%}
+{{ introduction(guide, lesson.pageUrl) }}{% if guide.longTailQueries %}
+{{ copy.corpus.queries }} {{ guide.longTailQueries|join("; ") }}{% endif %}
+
+{{ guide.theoryParagraphs|join("\n\n") }}{% if guide.howTo and guide.howTo.steps %}
+
+{{ copy.corpus.steps }} «{{ guide.howTo.name }}» ({{ guide.howTo.totalTime or "PT10M" }}):
+{{ steps(guide.howTo.steps) }}{% endif %}
+
+{{ outcomes(guide) }}
+{%- else -%}
+{{ lesson_link(lesson, lesson.pageUrl) }}
+{%- endif %}
+{%- endfor %}
+
+## {{ copy.corpus.initiationGuides }}
+
+{% for item in allInitiations -%}
+{% set guide = initiationGuides[item.slug] -%}
+{{ "\n\n" if not loop.first }}
+{%- if guide -%}
+{{ introduction(guide, item.pageUrl) }}
+
+{{ copy.corpus.when }}
+{{ bullets(guide.whenUseful) }}
+
+{{ guide.howItWorks|join("\n\n") }}
+
+{{ outcomes(guide) }}
+{%- else -%}
+- {{ item.title }} ({{ item.meta }}) — {{ item.pageUrl }}
+{%- endif %}
+{%- endfor %}
+
+## {{ copy.corpus.practiceGuides }}
+
+{% for practice in catalog.dailyPractices -%}
+{% set guide = practiceGuides[practice.slug] -%}
+{{ "\n\n" if not loop.first }}
+{%- if guide -%}
+{{ introduction(guide, practice.pageUrl) }}
+
+{{ copy.corpus.useful }}
+{{ bullets(guide.whenUseful) }}
+
+{{ guide.whyItWorks|join("\n\n") }}{{ faq(guide.faq) }}
+{%- else -%}
+- {{ practice.title }} — {{ practice.pageUrl }}
+{%- endif %}
+{%- endfor %}
+
+## {{ copy.corpus.relationshipsGuides }}
+
+{% for lesson in extraCourseLessons -%}
+{{ "\n\n" if not loop.first }}{{ introduction(lesson, origin ~ "/lessons/" ~ lesson.slug ~ "/") }}
+
+{{ lesson.theoryParagraphs|join("\n\n") }}
+
+{{ outcomes(lesson) }}
+{%- endfor %}
+
+{% set course = courseExtras["cherez-otnosheniya"] or {} -%}
+{% if course.riverOfLife -%}
+## {{ copy.corpus.riverTest }}
+
+{{ course.riverOfLife.summary }}
+{{ bullets(course.riverOfLife.stages) }}
+
+{{ copy.corpus.courseInitiations }}
+{% for item in course.initiations -%}
+{{ "\n" if not loop.first }}- {{ copy.corpus.lesson }} {{ item.lessonNumber }}: «{{ item.name }}» — {{ item.summary }}
+{%- endfor %}
+{%- endif %}
+
+{% set solstice = courseExtras["koridor-solntsestoyaniya"] -%}
+{% if solstice -%}
+## {{ copy.corpus.solstice }}
+
+{{ solstice.summary }}
+{{ bullets(solstice.items) }}
+{%- endif %}
+
+{% if zoomMeetings -%}
+## {{ zoomMeetings.title }}
+
+{{ copy.corpus.schedule }} {{ zoomMeetings.schedule }}
+{{ zoomMeetings.summary }}
+{{ bullets(zoomMeetings.items) }}
+{%- endif %}
+
+## {{ copy.corpus.methodology }}
+
+- {{ copy.corpus.authorPage }} {{ origin }}/about/
+{% for item in authorProfile.methodology -%}
+{{ "\n" if not loop.first }}- {{ item.title }}: {{ item.text }}
+{%- endfor %}
+{{ bullets(authorProfile.transparencyPoints) }}
+
+## {{ copy.corpus.frequentQuestions }}
+
+{% for item in faqItems -%}
+{{ "\n\n" if not loop.first }}### {{ item.question }}
+{{ item.answer }}
+{%- endfor %}
+
+## {{ copy.corpus.notice }}
+
+- {{ copy.corpus.quiz }} {{ origin }}/test-sistemy-tela/
+- MCP Server Card: {{ origin }}/.well-known/mcp/server-card.json
+
+{{ disclaimer }}

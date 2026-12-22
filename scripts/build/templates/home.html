@@ -1,0 +1,636 @@
+{% set h = copy.home %}
+{# Link and emphasize matching phrases in plain text without accepting markup.
+   The source catalog inserts spaces where inline tags used to touch punctuation. #}
+{% macro inline(text, marks) -%}
+  {% set body = namespace(rest=text|replace(" .", ".")|replace(" ,", ",")|replace(" )", ")")) -%}
+  {% for mark in marks -%}
+    {% set label = mark if mark is string else mark[0] -%}
+    {% set kind = "strong" if mark is string else mark[1] -%}
+    {% if label and label in body.rest -%}
+      {% set parts = body.rest|split(label, 1) -%}
+      {{ parts[0] }}
+      {%- if kind == "strong" -%}
+        <strong>{{ label }}</strong>
+      {%- elif kind == "em" -%}
+        <em>{{ label }}</em>
+      {%- elif kind == "telegram" -%}
+        <a href="{{ catalog.contact.telegramUrl }}" target="_blank" rel="noopener noreferrer">{{ label }}</a>
+      {%- else -%}
+        <a href="{{ kind }}">{{ label }}</a>
+      {%- endif -%}
+      {% set body.rest = parts[1] -%}
+    {% endif -%}
+  {% endfor -%}
+  {{ body.rest }}
+{%- endmacro %}
+{% set courseLinks = [
+    ["«" ~ courses["cherez-otnosheniya"].title ~ "»", "/courses/cherez-otnosheniya/"],
+    ["«" ~ courses["koridor-solntsestoyaniya"].title ~ "»", "/courses/koridor-solntsestoyaniya/"]
+] %}
+{% set faqLinks = [
+    [catalog.contact.telegramHandle, "telegram"],
+    [h["faq_energeticheskie-tsentry"], "/lessons/energeticheskie-tsentry/"],
+    [h["faq_chakrovoe-dyhanie-solntse"], "/initiations/chakrovoe-dyhanie-solntse/"],
+    [h["faq_nervnaya-sistema"], "/lessons/nervnaya-sistema/"],
+    [h["faq_bystryy-vozvrat-v-balans"], "/practices/bystryy-vozvrat-v-balans/"],
+    [h["faq_fastsii-i-slepye-zony"], "/lessons/fastsii-i-slepye-zony/"],
+    [h["faq_odukhotvorenie-materii"], "/initiations/odukhotvorenie-materii/"],
+    [h["faq_ustranenie-slepyh-zon"], "/initiations/ustranenie-slepyh-zon/"],
+    [h["faq_about"], "/about/"]
+] %}
+{# Only link the generic introduction phrase in the suggested reading list. #}
+{% set readingList = [
+    [h["faq_telo-mudraya-sistema"], "/lessons/telo-mudraya-sistema/"],
+    [h["faq_utro-blagodarnosti"], "/practices/utro-blagodarnosti/"],
+    [h["faq_kontakt-s-soboy"], "/lessons/kontakt-s-soboy/"]
+] %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ catalog.site.title }}</title>
+  <meta name="description" content="{{ catalog.site.description }}">
+  <link rel="canonical" href="{{ catalog.site.url }}/">
+  <link rel="alternate" hreflang="ru" href="{{ catalog.site.url }}/">
+  <link rel="alternate" hreflang="x-default" href="{{ catalog.site.url }}/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="{{ copy.author.name }}">
+  <link rel="author" type="text/plain" href="/humans.txt">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff7f2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#231c23">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="{{ catalog.site.heading }} — {{ copy.author.name }}">
+  <meta property="og:title" content="{{ catalog.site.title }}">
+  <meta property="og:description" content="{{ catalog.site.description }}">
+  <meta property="og:url" content="{{ catalog.site.url }}/">
+  <meta property="og:image" content="{{ catalog.site.url }}/assets/sunset-hero-1440.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="960">
+  <meta property="og:image:alt" content="{{ h.heroAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ catalog.site.title }}">
+  <meta name="twitter:description" content="{{ catalog.site.description }}">
+  <meta name="twitter:image" content="{{ catalog.site.url }}/assets/sunset-hero-1440.webp">
+  <meta name="twitter:image:alt" content="{{ h.heroAlt }}">
+  <script type="application/ld+json"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/sunset-hero-320.avif 320w, /assets/sunset-hero-640.avif 640w, /assets/sunset-hero-768.avif 768w, /assets/sunset-hero-960.avif 960w, /assets/sunset-hero-1280.avif 1280w, /assets/sunset-hero-1320.avif 1320w, /assets/sunset-hero-1440.avif 1440w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/home.min.css">
+  <script src="/app.min.js" defer></script>
+  <script src="/tools.min.js" defer></script>
+  <script src="/contact-config.js?v=1" defer></script>
+  <script src="/registration.js?v=1" defer></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        if (l.location.hostname !== "osancara.com") return;
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmgeki9mi6");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#top">{{ h.skip }}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" width="48" height="48" viewBox="0 0 48 48" fill="none"
+          stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 37c-8-4.5-11.5-12.7 0-26 11.5 13.3 8 21.5 0 26Z"/>
+          <path d="M24 37C11 36 7.6 28.9 8.7 18.6c8.4 1.1 13.6 7.5 15.3 18.4ZM24 37c13-1 16.4-8.1 15.3-18.4-8.4 1.1-13.6 7.5-15.3 18.4Z"/>
+          <path d="M24 37C13.8 41 7 38.5 3 30.5c4.3-.6 7.4-.1 10.1 1.5M24 37c10.2 4 17 1.5 21-6.5-4.3-.6-7.4-.1-10.1 1.5M24 4v2.4M12 10l1.5 1.7M36 10l-1.5 1.7M24 41.5v2"/>
+        </svg>
+        <span class="brand-lockup">
+          <strong>{{ copy.author.name }}</strong>
+          <small>{{ catalog.site.heading }}</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="{{ h.nav }}">
+        <a href="/" aria-current="page">{{ h.home }}</a>
+        <a href="/courses/">{{ h.courses }}</a>
+        <a href="/lessons/">{{ h.lessons }}</a>
+        <a href="/articles/">{{ h.articles }}</a>
+        <a href="/initiations/">{{ h.initiations }}</a>
+        <a href="/practices/">{{ h.practices }}</a>
+        <a href="/about/">{{ h.about }}</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-search" href="/#practice-search" aria-label="{{ h.searchLink }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m15.25 15.25 4.5 4.5"/>
+          </svg>
+        </a>
+        <a class="nav-cta" href="/contact/">{{ h.contact }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" tabindex="-1">
+    <section class="home-hero" aria-labelledby="home-title">
+      <picture>
+        <source type="image/avif" srcset="/assets/sunset-hero-320.avif 320w, /assets/sunset-hero-640.avif 640w, /assets/sunset-hero-768.avif 768w, /assets/sunset-hero-960.avif 960w, /assets/sunset-hero-1280.avif 1280w, /assets/sunset-hero-1320.avif 1320w, /assets/sunset-hero-1440.avif 1440w" sizes="100vw">
+        <source type="image/webp" srcset="/assets/sunset-hero-320.webp 320w, /assets/sunset-hero-640.webp 640w, /assets/sunset-hero-960.webp 960w, /assets/sunset-hero-1280.webp 1280w, /assets/sunset-hero-1320.webp 1320w, /assets/sunset-hero-1440.webp 1440w" sizes="100vw">
+        <img class="hero-photo" src="/assets/sunset-hero-1440.webp"
+          width="1440" height="960" alt="{{ h.heroAlt }}" fetchpriority="high" decoding="async">
+      </picture>
+
+      <div class="container home-hero-copy">
+        <p class="home-eyebrow">{{ catalog.site.eyebrow }}</p>
+        {% set title = catalog.site.heading|split(" ") %}
+        <h1 id="home-title" class="home-title">{{ title[:3]|join(" ") }}{% if title|length > 3 %}<br><em>{{ title[3:]|join(" ") }}</em>{% endif %}</h1>
+        {% set lead = catalog.site.lead|split(". ", 1) %}
+        <p class="home-lead">
+          {{ lead[0] }}{% if lead|length > 1 %}.<br>
+          {{ lead[1] }}
+          {% endif %}
+        </p>
+        <div class="home-hero-actions">
+          <a class="btn btn-primary" href="/start/">{{ h.start }} <span aria-hidden="true">→</span></a>
+          <a data-lead-telegram></a>
+        </div>
+
+        <form class="home-search" id="practice-search" role="search" action="#catalog-controls" aria-label="{{ h.search }}">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m15.25 15.25 4.5 4.5"/>
+          </svg>
+          <label class="sr-only" for="home-search-query">{{ h.searchLabel }}</label>
+          <input id="home-search-query" type="search" placeholder="{{ h.searchPlaceholder }}" autocomplete="off">
+          <button class="home-search-submit" type="submit">{{ h.submit }}</button>
+        </form>
+      </div>
+    </section>
+
+    <nav class="container home-shortcuts" aria-label="{{ h.shortcuts }}">
+      <a class="home-shortcut" href="#telo-mudraya-sistema">
+        <svg class="home-shortcut-icon" width="44" height="44" viewBox="0 0 44 44" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="22" cy="22" r="16"/>
+          <path d="m28 16-3.5 8.5L16 28l3.5-8.5L28 16ZM22 6v2m16 14h-2M22 38v-2M6 22h2"/>
+        </svg>
+        <strong>{{ h.intro }}</strong>
+        <span>{{ h.introNote }}</span>
+      </a>
+      <a class="home-shortcut" href="#daily">
+        <svg class="home-shortcut-icon" width="44" height="44" viewBox="0 0 44 44" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 34c-7-4-9.8-11.6 0-23 9.8 11.4 7 19 0 23Z"/>
+          <path d="M22 34C10.6 33.2 7.6 27 8.6 18c7.5.9 11.9 6.5 13.4 16Zm0 0c11.4-.8 14.4-7 13.4-16-7.5.9-11.9 6.5-13.4 16Z"/>
+          <path d="M22 34c-8.9 3.6-14.8 1.4-18.5-5.7 3.9-.5 6.6 0 8.8 1.4M22 34c8.9 3.6 14.8 1.4 18.5-5.7-3.9-.5-6.6 0-8.8 1.4"/>
+        </svg>
+        <strong>{{ h.practices }}</strong>
+        <span>{{ h.practiceNote }}</span>
+      </a>
+      <a class="home-shortcut" href="#initiations">
+        <svg class="home-shortcut-icon" width="44" height="44" viewBox="0 0 44 44" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 7c1.8 8.7 4.3 11.2 13 13-8.7 1.8-11.2 4.3-13 13-1.8-8.7-4.3-11.2-13-13 8.7-1.8 11.2-4.3 13-13Z"/>
+          <path d="M33 27v10m-5-5h10M34 7v6m-3-3h6M10 30v6m-3-3h6"/>
+        </svg>
+        <strong>{{ h.initiations }}</strong>
+        <span>{{ h.initiationNote }}</span>
+      </a>
+      <a class="home-shortcut" href="/contact/#zoom-meetings">
+        <svg class="home-shortcut-icon" width="44" height="44" viewBox="0 0 44 44" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.5 24v-3a14.5 14.5 0 0 1 29 0v3M36.5 32v1a5 5 0 0 1-5 5H25"/>
+          <rect x="7" y="21" width="8" height="12" rx="3"/>
+          <rect x="29" y="21" width="8" height="12" rx="3"/>
+        </svg>
+        <strong>{{ h.meetings }}</strong>
+        <span>{{ h.meetingsNote }}</span>
+      </a>
+      <a class="home-shortcut" href="#body-quiz">
+        <svg class="home-shortcut-icon" width="44" height="44" viewBox="0 0 44 44" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="10" y="9" width="24" height="29" rx="4"/>
+          <path d="M16 19l2 2 4-5m-6 13 2 2 4-5m3-7h4m-4 10h4M17 9V6h10v3"/>
+        </svg>
+        <strong>{{ h.test }}</strong>
+        <span>{{ h.testNote }}</span>
+      </a>
+      <a class="home-shortcut" href="#catalog">
+        <svg class="home-shortcut-icon" width="44" height="44" viewBox="0 0 44 44" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 17 22 9l18 8-18 8-18-8Zm7 3.2v9c3 3.4 6.7 5 11 5s8-1.6 11-5v-9M40 17v11"/>
+          <path d="m40 28-2 4h4l-2-4Z"/>
+        </svg>
+        <strong>{{ h.catalog }}</strong>
+        <span>{{ h.allSections }}</span>
+      </a>
+    </nav>
+
+    <section class="container home-featured" aria-labelledby="featured-title">
+      <div class="home-featured-head">
+        <h2 id="featured-title">{{ h.featured }}</h2>
+        <a class="home-all" href="/lessons/">{{ h.allLessons }} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured-grid">
+        <a class="featured-card" href="/lessons/kontakt-s-soboy/">
+          <picture>
+            <source type="image/avif" srcset="/assets/featured-contact-320.avif 320w, /assets/featured-contact-360.avif 360w, /assets/featured-contact-384.avif 384w, /assets/featured-contact-400.avif 400w, /assets/featured-contact-640.avif 640w, /assets/featured-contact-720.avif 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <source type="image/webp" srcset="/assets/featured-contact-320.webp 320w, /assets/featured-contact-360.webp 360w, /assets/featured-contact-400.webp 400w, /assets/featured-contact-640.webp 640w, /assets/featured-contact-720.webp 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <img src="/assets/featured-contact-720.webp" width="720" height="360" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <span class="featured-type">{{ lessonsByHtmlId['kontakt-s-soboy'].badge }}</span>
+          <span class="featured-title">{{ lessonsByHtmlId['kontakt-s-soboy'].title }}</span>
+          <span class="featured-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="featured-card" href="/practices/bystryy-vozvrat-v-balans/#breath-timer">
+          <picture>
+            <source type="image/avif" srcset="/assets/featured-lake-320.avif 320w, /assets/featured-lake-360.avif 360w, /assets/featured-lake-384.avif 384w, /assets/featured-lake-400.avif 400w, /assets/featured-lake-640.avif 640w, /assets/featured-lake-720.avif 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <source type="image/webp" srcset="/assets/featured-lake-320.webp 320w, /assets/featured-lake-360.webp 360w, /assets/featured-lake-400.webp 400w, /assets/featured-lake-640.webp 640w, /assets/featured-lake-720.webp 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <img src="/assets/featured-lake-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <span class="featured-type">{{ h.featuredPractice }}</span>
+          <span class="featured-title">{{ h.breathPause }}</span>
+          <span class="featured-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="featured-card" href="/lessons/fastsii-i-slepye-zony/">
+          <picture>
+            <source type="image/avif" srcset="/assets/featured-woods-320.avif 320w, /assets/featured-woods-360.avif 360w, /assets/featured-woods-384.avif 384w, /assets/featured-woods-400.avif 400w, /assets/featured-woods-600.avif 600w, /assets/featured-woods-640.avif 640w, /assets/featured-woods-720.avif 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <source type="image/webp" srcset="/assets/featured-woods-320.webp 320w, /assets/featured-woods-360.webp 360w, /assets/featured-woods-400.webp 400w, /assets/featured-woods-600.webp 600w, /assets/featured-woods-640.webp 640w, /assets/featured-woods-720.webp 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <img src="/assets/featured-woods-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <span class="featured-type">{{ lessonsByHtmlId['fastsii-i-slepye-zony'].badge }}</span>
+          <span class="featured-title">{{ h.fascia }}</span>
+          <span class="featured-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="featured-card" href="/courses/cherez-telo/">
+          <picture>
+            <source type="image/avif" srcset="/assets/featured-lotus-320.avif 320w, /assets/featured-lotus-360.avif 360w, /assets/featured-lotus-384.avif 384w, /assets/featured-lotus-400.avif 400w, /assets/featured-lotus-640.avif 640w, /assets/featured-lotus-720.avif 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <source type="image/webp" srcset="/assets/featured-lotus-320.webp 320w, /assets/featured-lotus-360.webp 360w, /assets/featured-lotus-400.webp 400w, /assets/featured-lotus-640.webp 640w, /assets/featured-lotus-720.webp 720w" sizes="auto, (min-width: 1508px) 348px, (min-width: 1100px) calc((100vw - 118px) / 4), (min-width: 701px) calc((100vw - 77px) / 4), (min-width: 481px) calc((100vw - 44px) / 2), calc((100vw - 40px) / 2)">
+            <img src="/assets/featured-lotus-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <span class="featured-type">{{ h.featuredCourse }}</span>
+          <span class="featured-title">{{ h.bodyCourse }}</span>
+          <span class="featured-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">{{ h.program }}</p>
+            <h2>{{ h.catalogTitle }}</h2>
+          </div>
+          <p class="section-note">
+            {{ h.catalogNote }}
+            <a href="/articles/">{{ h.articlesIntro }}</a>.
+          </p>
+        </div>
+
+        <div class="topic-grid" role="group" aria-label="{{ h.topics }}">
+          <button class="topic-card" type="button" data-filter="intro" aria-pressed="false" aria-controls="catalog-results">
+            <picture>
+              <source type="image/avif" srcset="/assets/contact-320.avif 320w, /assets/contact-336.avif 336w, /assets/contact-360.avif 360w, /assets/contact-400.avif 400w, /assets/contact-480.avif 480w, /assets/contact-640.avif 640w, /assets/contact-960.avif 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <source type="image/webp" srcset="/assets/contact-320.webp 320w, /assets/contact-360.webp 360w, /assets/contact-400.webp 400w, /assets/contact-640.webp 640w, /assets/contact-960.webp 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <img src="/assets/contact-640.webp" width="960" height="640" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <span class="topic-label">{{ h.introTopic }} <span class="topic-arrow" aria-hidden="true">↘</span></span>
+          </button>
+          <button class="topic-card" type="button" data-filter="energy" aria-pressed="false" aria-controls="catalog-results">
+            <picture>
+              <source type="image/avif" srcset="/assets/energy-320.avif 320w, /assets/energy-336.avif 336w, /assets/energy-360.avif 360w, /assets/energy-400.avif 400w, /assets/energy-480.avif 480w, /assets/energy-640.avif 640w, /assets/energy-960.avif 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <source type="image/webp" srcset="/assets/energy-320.webp 320w, /assets/energy-360.webp 360w, /assets/energy-400.webp 400w, /assets/energy-640.webp 640w, /assets/energy-960.webp 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <img src="/assets/energy-640.webp" width="960" height="640" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <span class="topic-label">{{ h.energyTopic }} <span class="topic-arrow" aria-hidden="true">↘</span></span>
+          </button>
+          <button class="topic-card" type="button" data-filter="systems" aria-pressed="false" aria-controls="catalog-results">
+            <picture>
+              <source type="image/avif" srcset="/assets/body-320.avif 320w, /assets/body-336.avif 336w, /assets/body-360.avif 360w, /assets/body-400.avif 400w, /assets/body-480.avif 480w, /assets/body-640.avif 640w, /assets/body-960.avif 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <source type="image/webp" srcset="/assets/body-320.webp 320w, /assets/body-360.webp 360w, /assets/body-400.webp 400w, /assets/body-640.webp 640w, /assets/body-960.webp 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <img src="/assets/body-640.webp" width="960" height="640" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <span class="topic-label">{{ h.bodyTopic }} <span class="topic-arrow" aria-hidden="true">↘</span></span>
+          </button>
+          <button class="topic-card" type="button" data-filter="mind" aria-pressed="false" aria-controls="catalog-results">
+            <picture>
+              <source type="image/avif" srcset="/assets/consciousness-320.avif 320w, /assets/consciousness-336.avif 336w, /assets/consciousness-360.avif 360w, /assets/consciousness-400.avif 400w, /assets/consciousness-480.avif 480w, /assets/consciousness-640.avif 640w, /assets/consciousness-960.avif 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <source type="image/webp" srcset="/assets/consciousness-320.webp 320w, /assets/consciousness-360.webp 360w, /assets/consciousness-400.webp 400w, /assets/consciousness-640.webp 640w, /assets/consciousness-960.webp?v=bfde15d7f1b7 960w" sizes="auto, (min-width: 1192px) 280px, (min-width: 1001px) calc((100vw - 74px) / 4), (min-width: 481px) calc((100vw - 46px) / 2), calc((100vw - 42px) / 2)">
+              <img src="/assets/consciousness-640.webp" width="960" height="640" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <span class="topic-label">{{ h.mindTopic }} <span class="topic-arrow" aria-hidden="true">↘</span></span>
+          </button>
+        </div>
+
+        <div class="catalog-controls" id="catalog-controls" role="region" aria-label="{{ h.catalogControls }}">
+          <div class="search-wrap">
+            <label class="sr-only" for="catalog-search">{{ h.lessonSearch }}</label>
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="{{ h.lessonPlaceholder }}"
+              autocomplete="off"
+            >
+            <button id="catalog-clear" class="btn-clear is-hidden" type="button" aria-label="{{ h.clearSearch }}">
+              {{ h.reset }}
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="catalog-results">
+              {{ h.allSections }}
+            </button>
+          </div>
+
+          <div class="controls-meta">
+            <p id="catalog-count" class="catalog-count" role="status" tabindex="-1">{{ h.count|replace("{count}", catalog.lessons|length|string) }}</p>
+            <button id="toggle-all" class="btn-link" type="button">{{ h.toggleAll }}</button>
+          </div>
+        </div>
+
+        <p id="catalog-empty" class="empty-state is-hidden">
+          {{ h.empty }}
+        </p>
+
+        <div class="lessons-grid" id="catalog-results">
+          {% for lesson in catalog.lessons %}
+          {% set bold = h["emphasis_" ~ lesson.slug]|default("")|lines %}
+          <article class="lesson-card" id="{{ lesson.htmlId }}" data-category="{{ lesson.category }}" data-search="{{ lesson.searchKeywords }}">
+            <div class="card-top">
+              <span class="lesson-badge badge-{{ lesson.category }}">{{ lesson.badge }}</span>
+              <div class="tag-row">
+                {% for tag in lesson.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </div>
+            <h3><a class="lesson-permalink" href="/lessons/{{ lesson.slug }}/">{{ lesson.title }}</a></h3>
+            <p class="card-summary">
+              {{ lesson.summary }}
+            </p>
+            <details class="lesson-details">
+              <summary>{{ lesson.detailsTitle }}</summary>
+              <div class="details-body">
+                <ul>
+                  {% for detail in lesson.details %}
+                  <li>{{ inline(detail, bold) }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </details>
+            <p class="card-page-link"><a href="/lessons/{{ lesson.slug }}/">{{ h.openLesson }}</a></p>
+          </article>
+          {% if not loop.last %}
+
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="initiations" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">{{ h.initiationKicker }}</p>
+            <h2>{{ h.initiationTitle }}</h2>
+          </div>
+          <p class="section-note">
+            {{ h.initiationIntro }}
+          </p>
+        </div>
+
+        <div class="initiations-columns">
+          <div class="panel panel-course">
+            <h3>{{ h.courseInitiations }}</h3>
+            <ul class="init-list">
+              {% for item in catalog.initiations.course %}
+              <li id="{{ item.htmlId }}">
+                <span class="init-title"><a class="init-link" href="/initiations/{{ item.slug }}/">{{ item.title }}</a></span>
+                <span class="init-meta">{{ item.meta }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="panel panel-space">
+            <h3>{{ h.sharedInitiations }}</h3>
+            <p class="panel-intro">
+              {{ catalog.initiations.spaceIntro }}
+            </p>
+            <ul class="init-list">
+              {% for item in catalog.initiations.space %}
+              <li id="{{ item.htmlId }}">
+                <span class="init-title"><a class="init-link" href="/initiations/{{ item.slug }}/">{{ item.title }}</a></span>
+                <span class="init-meta">{{ item.meta }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{{ h.daily }}</h2>
+          </div>
+          <p class="section-note">
+            {{ h.dailyIntro }} <a href="#guide">{{ h.dailyDownload }}</a>.
+          </p>
+        </div>
+
+        <div class="daily-grid">
+          {% set covers = {
+              "utro-blagodarnosti": ["01-gratitude", h.practiceAlt1],
+              "teplaya-voda-i-limfa": ["02-water", h.practiceAlt2],
+              "dvizhenie-i-naturalnye-tkani": ["03-movement", h.practiceAlt3],
+              "dnevnik-nablyudeniy": ["04-journal", h.practiceAlt4],
+              "bystryy-vozvrat-v-balans": ["05-balance", h.practiceAlt5]
+          } %}
+          {% for practice in catalog.dailyPractices %}
+          {% set timer = practice.slug == "bystryy-vozvrat-v-balans" %}
+          <article class="daily-card daily-{{ loop.index }}">
+            {% if practice.slug in covers %}
+            {% set cover = covers[practice.slug] %}
+            <img class="daily-cover" src="/assets/practice-{{ cover[0] }}-480.webp"
+              alt="{{ cover[1] }}" width="480" height="320" loading="lazy" decoding="async">
+            {% endif %}
+            <span class="daily-num">{{ practice.number }}</span>
+            <h3>{{ practice.title }}</h3>
+            <p>
+              {{ inline(practice.description, [[h.journalQuote, "em"]]) }}
+            </p>
+            <p class="card-page-link"><a href="/practices/{{ practice.slug }}/{{ '#breath-timer' if timer else '' }}">{{ h.timerLink if timer else h.practiceLink }}</a></p>
+          </article>
+          {% if not loop.last %}
+
+          {% endif %}
+          {% endfor %}
+        </div>
+
+        <!-- guide-cta:start -->
+        <!-- guide-cta:end -->
+
+        <div class="panel" id="body-quiz" data-body-quiz data-clarity-mask="true">
+          <p class="section-kicker">{{ h.quizKicker }}</p>
+          <h3>{{ h.quizTitle }}</h3>
+          <p class="card-summary">{{ h.quizIntro }} <a href="/test-sistemy-tela/">{{ h.quizLink }}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- course-reviews:start -->
+    <!-- course-reviews:end -->
+    <section id="format" class="section section-tinted">
+      <div class="container format-grid">
+        <div class="panel">
+          <p class="section-kicker">{{ h.formatKicker }}</p>
+          <h2>{{ h.formatTitle }}</h2>
+          <ul class="bullet-list">
+            {% for item in catalog.format.items %}
+            {% set parts = item|split(": ", 1) %}
+            <li>{% if parts|length > 1 %}<strong>{{ parts[0] }}:</strong> {{ inline(parts[1], courseLinks) }}{% else %}{{ item }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+          <a class="home-all" href="/contact/#zoom-meetings">{{ h.schedule }}</a>
+        </div>
+
+        <div id="about" class="panel author-panel">
+          <p class="section-kicker">{{ h.about }}</p>
+          <h2>{{ catalog.author.name }}</h2>
+          {% for paragraph in catalog.author.bio %}
+          <p>
+            {{ paragraph }}
+          </p>
+          {% endfor %}
+          <blockquote class="author-quote">
+            {{ catalog.author.quote }}
+            <footer>{{ catalog.author.quoteAuthor }}</footer>
+          </blockquote>
+          <a class="home-all" href="/about/">{{ h.aboutLink }}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">{{ h.faqKicker }}</p>
+            <h2>{{ h.faqTitle }}</h2>
+          </div>
+          <p class="section-note">
+            {{ h.faqIntro }}
+          </p>
+        </div>
+
+        <div class="faq-list">
+          {% for item in faqItems %}
+          <details class="lesson-details">
+            <summary>{{ item.question }}</summary>
+            <div class="details-body">
+              {% set links = readingList if h["faq_utro-blagodarnosti"] in item.answer else faqLinks %}
+              <p>{{ inline(item.answer, links) }}</p>
+            </div>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container contact-card">
+        <div>
+          <p class="section-kicker contact-kicker">{{ h.contactKicker }}</p>
+          <h2>{{ catalog.contact.heading }}</h2>
+          <p class="contact-text">
+            {{ catalog.contact.text }}
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a
+            class="btn btn-light"
+            href="{{ catalog.contact.telegramUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ catalog.contact.ctaLabel }}
+          </a>
+        </div>
+      </div>
+      <div class="container">
+        <section id="registration" class="registration-panel related-box" aria-labelledby="registration-title">
+          <h3 id="registration-title">{{ h.registration }}</h3>
+          <p class="form-note">{{ h.registrationNote }}</p>
+
+          <form id="registration-form" data-clarity-mask="true" class="registration-form" method="post" novalidate hidden>
+            <div class="registration-fields">
+              <div class="form-field">
+                <label for="registration-name">{{ h.nameLabel }}</label>
+                <input id="registration-name" type="text" autocomplete="name" maxlength="80"
+                  required disabled aria-describedby="registration-name-error">
+                <p id="registration-name-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="registration-contact">{{ h.contactLabel }}</label>
+                <input id="registration-contact" type="text" autocapitalize="none" spellcheck="false"
+                  maxlength="120" required disabled aria-describedby="registration-contact-error">
+                <p id="registration-contact-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="registration-program">{{ h.programLabel }}</label>
+                <select id="registration-program" required disabled aria-describedby="registration-program-error">
+                  <option value="">{{ h.chooseProgram }}</option>
+                </select>
+                <p id="registration-program-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="registration-message">{{ h.messageLabel }}</label>
+                <textarea id="registration-message" rows="4" maxlength="500" disabled
+                  aria-describedby="registration-message-error"></textarea>
+                <p id="registration-message-error" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-trap" aria-hidden="true" hidden>
+              <label for="registration-website">{{ h.trapLabel }}</label>
+              <input id="registration-website" type="text" autocomplete="off" tabindex="-1" disabled>
+            </div>
+
+            <div class="form-consent">
+              <label for="registration-consent">
+                <input id="registration-consent" type="checkbox" required disabled aria-describedby="registration-consent-error">
+                <span>{{ h.consent }}</span>
+              </label>
+              <p id="registration-consent-error" class="field-error" hidden></p>
+            </div>
+
+            <p class="form-note">{{ h.transferNote }}</p>
+            <div class="form-actions detail-actions">
+              <button class="btn btn-primary" type="submit" disabled>{{ h.registrationSubmit }}</button>
+              <button id="registration-open-draft" class="btn btn-secondary" type="button" hidden disabled>{{ h.openTelegram }}</button>
+            </div>
+            <p id="registration-status" class="form-status" role="status"></p>
+          </form>
+          <noscript><p class="form-note">{{ h.noScript }}</p></noscript>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>osancara.com</strong> · {{ h.footerCatalog }} «{{ courses["cherez-telo"].title }}»</p>
+      <p class="footer-meta"><a href="/courses/">{{ h.courses }}</a> · <a href="/lessons/">{{ h.lessons }}</a> · <a href="/practices/">{{ h.practices }}</a> · <a href="/faq/">{{ h.faqTitle }}</a> · <a href="/start/">{{ h.start }}</a> · <a href="/about/">{{ h.about }}</a> · <a href="/contact/">{{ h.contact }}</a> · <a href="https://tbcest.eu/ru/" target="_blank" rel="noopener">{{ h.credits }}</a></p>
+      <p class="footer-meta">{{ h.footerAuthor }}: {{ catalog.author.name }}. {{ disclaimer }}</p>
+    </div>
+  </footer>
+</body>
+</html>

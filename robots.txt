@@ -1,0 +1,81 @@
+User-agent: GPTBot
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: CCBot
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: YandexNeuro
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: YandexBot
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+User-agent: *
+Allow: /
+Disallow: /mcp
+Disallow: /mcp-server/
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /node_modules/
+
+Sitemap: http://osancara.com/sitemap.xml

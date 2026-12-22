@@ -1,0 +1,14 @@
+# Used by `npm run lint:deps` for every crate in scripts/.
+[advisories]
+unmaintained = "all"
+yanked = "deny"
+
+[bans]
+# Different versions of the same transitive crate are common and harmless here.
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

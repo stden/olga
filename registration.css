@@ -1,0 +1,28 @@
+.daily-cover {
+  width: calc(100% + 44px);
+  height: auto;
+  margin: -22px -22px 18px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+#registration { margin-top: 20px; padding: clamp(18px, 3vw, 32px) }
+#registration-title { font-size: 1.5rem }
+#registration [hidden] { display: none }
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+}
+.form-field:has(select, textarea) { grid-column: 1 / -1 }
+.form-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+.field-error { color: var(--berry); font-weight: bold }
+.form-consent { margin-block: 12px }
+.form-note { color: var(--muted) }

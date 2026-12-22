@@ -1,0 +1,13 @@
+load("//:checks.bzl", "rattle_check")
+
+rattle_check(
+    name = "layout",
+    src = "blocks.rs",
+    deps = ["@rattle//library/std"],
+    ensures = {
+        "include_block": "result ≡ specs.section_visibility block facts",
+        "section": "specs.section_contract block kind result",
+        "plan": "specs.layout_contract layout.now facts result",
+    },
+    smoke = "section(Block::Theory, MaterialKind::Initiation)",
+)

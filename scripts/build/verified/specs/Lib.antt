@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use Bool, List, [], eqb, leb, length, ltb, true, ℕ, ◌&&◌, ◌||◌, ◌∷◌
+
+abbrev pub allowed : ℕ → Bool
+allowed b = (leb 97 b && leb b 122) || (leb 48 b && leb b 57) || eqb b 45
+
+abbrev pub all_allowed : List ℕ → Bool
+all_allowed [] = true
+all_allowed (b ∷ rest) = allowed b && all_allowed rest
+
+abbrev pub slug : List ℕ → Bool
+slug bytes = ltb 0 (length bytes) && all_allowed bytes

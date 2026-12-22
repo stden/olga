@@ -1,0 +1,7 @@
+{
+  "$schema": "./page-layouts.schema.json",
+  "version": 1,
+  "lesson": ["theory", "howTo", "media", "benefits", "details", "related", "faq", "access", "author"],
+  "initiation": ["theory", "benefits", "whenUseful", "related", "faq", "access", "author"],
+  "practice": ["timer", "whenUseful", "howTo", "theory", "guide", "related", "faq", "author", "actions"]
+}

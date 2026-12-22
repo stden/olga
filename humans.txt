@@ -1,0 +1,28 @@
+/* TEAM & AUTHOR */
+Author: Ольга Санкара (Ольга (Санкара))
+Role: Автор курсов телесной осознанности, дыхательных практик и квантовых инициаций
+Site: http://osancara.com/
+Profile: http://osancara.com/about/
+Contact: https://t.me/OljCancara (@OljCancara)
+Engineering & Architecture: Hara Center Web & AI Engineering (osancara.com)
+
+/* SITE & PERFORMANCE (CORE WEB VITALS) */
+Last update: 2026-12-09
+Language: Russian (ru)
+Standards: Semantic HTML5, Critical Inline CSS (lightningcss), ES2024, Strict CSP (SHA-256)
+Structured Data: Schema.org JSON-LD (WebSite, Course, CourseInstance, LearningResource / Lesson, HowTo, Person, ProfilePage, FAQPage, BreadcrumbList)
+Media & CWV: Responsive AVIF + WebP srcsets (320w–1440w), Hero AVIF preload, LazyLoad click-to-load facades & preload="none" for audio/video practices, mobile LCP < 2.5s
+Database: PostgreSQL (Russian full-text search, GIN)
+
+/* AI & GEO ENDPOINTS */
+AI Summary Index: http://osancara.com/llms.txt
+Full AI Corpus: http://osancara.com/llms-full.txt
+Sitemap: http://osancara.com/sitemap.xml
+Remote MCP: https://olga.hara.center/mcp (Streamable HTTP)
+MCP Server Card: http://osancara.com/.well-known/mcp/server-card.json
+Interactive Body Test: http://osancara.com/test-sistemy-tela/
+Telegram Bot: https://t.me/SankaraBot?start=guide
+Quality & Verification: ESLint, Lychee, Lighthouse CI, Playwright E2E, Rust SEO/GEO/YMYL linter (olga-lint)
+
+/* EDITORIAL & YMYL DISCLAIMER */
+Disclaimer: Материалы курса носят информационно-образовательный характер, направлены на развитие телесной осознанности и не заменяют медицинскую или врачебную консультацию.

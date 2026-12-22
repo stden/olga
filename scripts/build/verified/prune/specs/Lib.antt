@@ -1,0 +1,29 @@
+from RattleGenerated.Prelude use Bool, List, None, Option, Some, cond, ℕ, ◌||◌, ◌≡◌
+from RattleOwnership.References use RefValue
+from Rattle.core.specs.Traits.Cmp use text_eq
+from Rattle.prune.types use PruneDecision, Keep, KeepEdited, Remove
+from text.TextBytes use bytes
+
+abbrev pub managed : List ℕ → Bool
+managed section =
+    text_eq section (bytes "courses")
+    || text_eq section (bytes "lessons")
+    || text_eq section (bytes "initiations")
+    || text_eq section (bytes "practices")
+    || text_eq section (bytes "articles")
+
+abbrev Entry : Type 0
+Entry = Option (RefValue (List ℕ))
+
+abbrev pub decide : List ℕ → Entry → Entry → List ℕ → PruneDecision
+decide _ _ (Some _) _ = Keep
+decide _ None None _ = Keep
+decide section (Some old) None actual =
+    cond (managed section) (cond (text_eq old.now actual) Remove KeepEdited) Keep
+
+-- After publishing the current manifest a second pass cannot remove anything,
+-- regardless of the new recorded digest or the contents later found on disk.
+abbrev pub decision : List ℕ → Entry → Entry → List ℕ → PruneDecision → Type 0
+decision section old current actual result =
+    (result ≡ decide section old current actual)
+    × ((later : List ℕ) → decide section current current later ≡ Keep)

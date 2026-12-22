@@ -1,0 +1,19 @@
+[package]
+name = "site-tools"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.23"
+flate2 = "1"
+html-escape = "0.3"
+lightningcss = { version = "=1.0.0-alpha.72", default-features = false, features = ["visitor"] }
+percent-encoding = "2"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.11"
+tempfile = "3"
+unicode-segmentation = "1"
+url = "2"

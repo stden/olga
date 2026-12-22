@@ -1,0 +1,26 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.layout.crate.needs use plan-returns-goal
+from Rattle.layout.specs use layout_order, layout_unique, layout_idempotent
+from Rattle.layout.types use Block, MaterialData
+from RattleGenerated.Prelude use List, [], refl, ◌∷◌, ◌≡◌
+from std.List use append-nil, append_assoc
+
+pub ruleset default_tactic = (auto, append-nil, append_assoc)
+
+pub unique : (xs : List Block) (f : MaterialData) → layout_unique xs (layout_order xs f)
+unique [] _ _ = omega
+unique (b ∷ bs) f pred = grind (unique bs f pred)
+
+pub idempotent : (xs : List Block) (f : MaterialData) → layout_idempotent f (layout_order xs f)
+idempotent [] _ = refl
+idempotent (b ∷ bs) f = grind (idempotent bs f)
+
+pub plan-returns {𝓁} : plan-returns-goal {𝓁}
+plan-returns known =
+  let xs = known.args.layout.now in
+  let f = known.args.facts in
+  let order : known.loop-block.sections ≡ layout_order xs f = grind (auto, append-nil) in
+  rw order (refl, unique xs f, idempotent xs f)

@@ -1,0 +1,55 @@
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: eslint --config eslint.config.mjs
+        language: system
+        types_or: [javascript, jsx]
+        exclude: ^(assets|docs|guides|node_modules|\.lighthouseci)/|\.min\.js$
+
+      - id: oxlint
+        name: oxlint
+        entry: node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern
+        language: system
+        types_or: [javascript, jsx]
+
+      - id: typos
+        name: typos
+        entry: typos --force-exclude
+        language: system
+        types: [text]
+
+      - id: hadolint
+        name: hadolint
+        entry: hadolint
+        language: system
+        files: (^|/)Dockerfile(\..*)?$
+
+      - id: yamllint
+        name: yamllint
+        entry: yamllint
+        language: system
+        types: [yaml]
+
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.(yml|yaml)$
+
+      - id: rust
+        name: cargo fmt and clippy for changed crates
+        language: system
+        require_serial: true
+        files: ^scripts/[a-z0-9-]+/(.*\.rs|Cargo\.(toml|lock)|rust-toolchain\.toml)$
+        entry: |
+          bash -eo pipefail -c '
+            printf "%s\n" "$@" | cut -d/ -f1,2 | sort -u | while read -r crate; do
+              (
+                cd "$crate"
+                cargo fmt --check
+                cargo check-clippy
+              )
+            done
+          ' --

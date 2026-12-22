@@ -1,0 +1,135 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  eslint:
+    name: ESLint and JavaScript coverage
+    runs-on: ubuntu-24.04
+    services: &postgres
+      postgres:
+        image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+        env:
+          POSTGRES_DB: olga
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 15
+    env: &postgres-url
+      DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/olga
+      TEST_DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+        with:
+          node-version: '26'
+          cache: npm
+      - name: Install dependencies and initialize the PostgreSQL catalog
+        run: &prepare-catalog |
+          npm ci
+          node --input-type=module -e "import {refreshCatalog} from './mcp-server/catalog.mjs'; await refreshCatalog()"
+      - run: npx eslint --config eslint.config.mjs .
+      - run: npm run lint:oxlint
+      - run: npm run test:coverage
+
+  rust:
+    name: Rust (${{ matrix.crate }})
+    runs-on: ubuntu-24.04
+    services: *postgres
+    env: *postgres-url
+    strategy:
+      fail-fast: false
+      matrix:
+        crate:
+          - scripts/build
+          - scripts/ci
+          - scripts/geo-monitor
+          - scripts/olga-lint
+          - scripts/site-tools
+          - scripts/telegram-bot-rs
+    defaults:
+      run:
+        working-directory: ${{ matrix.crate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+        if: matrix.crate == 'scripts/ci' || matrix.crate == 'scripts/build' || matrix.crate == 'scripts/site-tools' || matrix.crate == 'scripts/telegram-bot-rs'
+        with:
+          node-version: '24'
+      - name: Install dependencies and initialize the PostgreSQL catalog
+        if: matrix.crate == 'scripts/build' || matrix.crate == 'scripts/site-tools' || matrix.crate == 'scripts/telegram-bot-rs'
+        working-directory: .
+        run: *prepare-catalog
+      - name: Ensure psql is available for CLI integration tests
+        if: matrix.crate == 'scripts/site-tools'
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y postgresql-client
+          fi
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install
+      - run: cargo fmt --check
+      - run: cargo check-clippy
+      - name: Check documentation
+        run: cargo doc --locked --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Check accessibility references on generated pages
+        if: matrix.crate == 'scripts/olga-lint'
+        run: cargo run --quiet --locked -- --root ../.. --only a11y --strict
+      - run: cargo test --locked
+      - name: Check line, function and region coverage
+        run: |
+          rustup component add llvm-tools-preview
+          cargo install cargo-llvm-cov --version 0.9.4 --locked --debug
+          cargo run --quiet --locked --manifest-path ../ci/Cargo.toml --bin rust-tools -- coverage "${PWD##*/}"
+
+  rust-tools:
+    name: Dependencies, spelling and workflow security
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39  # v2.91.6
+        with:
+          tool: cargo-deny@0.22.3,cargo-machete@0.10.1,typos@1.53.0,zizmor@1.33.1
+      - run: npm run lint:deps
+      - run: npm run lint:spelling
+      - run: npm run lint:workflows
+
+  static-checks:
+    name: Dockerfile, YAML & Actions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.12'
+      - name: Run hadolint
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387  # v3.5.0
+        with:
+          dockerfile: Dockerfile
+          config: .hadolint.yaml
+      - name: Run yamllint
+        run: |
+          python -m pip install yamllint
+          yamllint docker-compose.yml .github/workflows/*.yml .pre-commit-config.yaml .hadolint.yaml .yamllint.yml
+      - name: Run actionlint
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          ./actionlint

@@ -1,0 +1,86 @@
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, false, not, true, ℕ, ◌&&◌, ◌++◌, ◌+◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≤◌
+from Rattle.layout.types use
+    Block, Entity, MaterialData, Section, Theory, HowTo, Media, Benefits, Details, Related, Faq, Access,
+    Author, WhenUseful, Timer, Guide, Actions, FaqPage, Instructions, Anchor, Content, Empty,
+    Present, MaterialKind, Lesson, Initiation, Practice, Inline, Breathing
+
+abbrev available : Content → Bool
+available Empty = false
+available Present = true
+
+abbrev inline : MaterialKind → Bool
+inline (Lesson Inline) = true
+inline _ = false
+
+abbrev timer : MaterialKind → Bool
+timer (Practice Breathing) = true
+timer _ = false
+
+-- Exhaustive, including the blocks that are unconditional in a valid layout.
+abbrev pub section_visibility : Block → MaterialData → Bool
+section_visibility Theory facts = available facts.theory
+section_visibility HowTo facts = not (inline facts.kind) && available facts.steps
+section_visibility Media facts = not (inline facts.kind) && available facts.media
+section_visibility Benefits facts = available facts.benefits
+section_visibility Details facts = available facts.details
+section_visibility Related _ = true
+section_visibility Faq facts = available facts.faq
+section_visibility Access _ = true
+section_visibility Author _ = true
+section_visibility WhenUseful facts = available facts.when_useful
+section_visibility Timer facts = timer facts.kind
+section_visibility Guide _ = true
+section_visibility Actions _ = true
+
+abbrev target : Block → Option Anchor
+target b = Some (record { field-0 = b })
+
+abbrev pub anchor_consistency : Block → MaterialKind → Option Anchor
+anchor_consistency _ (Practice _) = None
+anchor_consistency Theory _ = target Theory
+anchor_consistency Benefits _ = target Benefits
+anchor_consistency Related _ = target Related
+anchor_consistency Faq _ = target Faq
+anchor_consistency Access _ = target Access
+anchor_consistency _ _ = None
+
+abbrev pub schema_consistency : Block → Option Entity
+schema_consistency Faq = Some FaqPage
+schema_consistency HowTo = Some Instructions
+schema_consistency _ = None
+
+abbrev pub section : Block → MaterialKind → Section
+section b p = record { block = b; anchor = anchor_consistency b p; schema = schema_consistency b }
+
+-- A link can only target its own section. The structured entity identifies that
+-- section in both directions, independently of the lookup tables above.
+abbrev pub section_contract : Block → MaterialKind → Section → Type 0
+section_contract b p s =
+  (s ≡ section b p)
+  × ((a : Anchor) → s.anchor ≡ Some a → a.field-0 ≡ s.block)
+  × ((s.schema ≡ Some FaqPage) ↔ (s.block ≡ Faq))
+  × ((s.schema ≡ Some Instructions) ↔ (s.block ≡ HowTo))
+
+abbrev pub layout_order : List Block → MaterialData → List Section
+layout_order [] _ = []
+layout_order (b ∷ bs) f = cond (section_visibility b f) [ section b f.kind ] [] ++ layout_order bs f
+
+abbrev pub blocks : List Section → List Block
+blocks [] = []
+blocks (s ∷ rest) = s.block ∷ blocks rest
+
+-- For every predicate, including "equals a particular block", multiplicity cannot grow.
+abbrev pub count : (Block → Bool) → List Block → ℕ
+count _ [] = 0
+count pred (b ∷ bs) = cond (pred b) 1 0 + count pred bs
+
+abbrev pub layout_unique : List Block → List Section → Type 0
+layout_unique xs ys = (pred : Block → Bool) → count pred (blocks ys) ≤ count pred xs
+
+abbrev pub layout_idempotent : MaterialData → List Section → Type 0
+layout_idempotent f ys = layout_order (blocks ys) f ≡ ys
+
+abbrev pub layout_contract : List Block → MaterialData → List Section → Type 0
+layout_contract xs f ys =
+  (ys ≡ layout_order xs f) × layout_unique xs ys × layout_idempotent f ys

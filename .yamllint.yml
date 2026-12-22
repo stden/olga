@@ -1,0 +1,15 @@
+extends: default
+
+ignore: |
+  node_modules/
+  .lighthouseci/
+  .git/
+  .venv/
+  scripts/olga-lint/target/
+  scripts/telegram-bot-rs/target/
+
+rules:
+  line-length: disable
+  document-start: disable
+  truthy:
+    check-keys: false

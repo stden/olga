@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use None, Option, Some, cond, ltb, ℕ, ◌&&◌, ◌*◌, ◌-◌
+
+abbrev pub cut : ℕ → Option ℕ → ℕ
+cut limit None = limit - 1
+cut limit (Some i) = cond (ltb i (limit - 1) && ltb (limit * 3) (i * 5)) i (limit - 1)

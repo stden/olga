@@ -1,0 +1,61 @@
+from Rattle.path.types use
+    PageKind, Route, Slug, Start, Courses, Course, Lessons, Lesson, Initiations, Initiation,
+    Practices, Practice, Articles, Article, Quiz, About, Faq, Contact
+from RattleGenerated.Prelude use List, None, Option, Some, ℕ, ◌++◌, ◌≡◌
+from text.TextBytes use bytes
+
+abbrev pub section : PageKind → List ℕ
+section Start = bytes "start"
+section Courses = bytes "courses"
+section Course = bytes "courses"
+section Lessons = bytes "lessons"
+section Lesson = bytes "lessons"
+section Initiations = bytes "initiations"
+section Initiation = bytes "initiations"
+section Practices = bytes "practices"
+section Practice = bytes "practices"
+section Articles = bytes "articles"
+section Article = bytes "articles"
+section Quiz = bytes "test-sistemy-tela"
+section About = bytes "about"
+section Faq = bytes "faq"
+section Contact = bytes "contact"
+
+-- Only detail routes require a validated slug.
+abbrev pub resolve : PageKind → Option Slug → Option Route
+resolve Start _ = Some Start
+resolve Courses _ = Some Courses
+resolve Course (Some s) = Some (Course s)
+resolve Lessons _ = Some Lessons
+resolve Lesson (Some s) = Some (Lesson s)
+resolve Initiations _ = Some Initiations
+resolve Initiation (Some s) = Some (Initiation s)
+resolve Practices _ = Some Practices
+resolve Practice (Some s) = Some (Practice s)
+resolve Articles _ = Some Articles
+resolve Article (Some s) = Some (Article s)
+resolve Quiz _ = Some Quiz
+resolve About _ = Some About
+resolve Faq _ = Some Faq
+resolve Contact _ = Some Contact
+resolve _ None = None
+
+abbrev pub path : Route → List ℕ
+path Start = bytes "start"
+path Courses = bytes "courses"
+path (Course slug) = bytes "courses/" ++ slug.field-0.now
+path Lessons = bytes "lessons"
+path (Lesson slug) = bytes "lessons/" ++ slug.field-0.now
+path Initiations = bytes "initiations"
+path (Initiation slug) = bytes "initiations/" ++ slug.field-0.now
+path Practices = bytes "practices"
+path (Practice slug) = bytes "practices/" ++ slug.field-0.now
+path Articles = bytes "articles"
+path (Article slug) = bytes "articles/" ++ slug.field-0.now
+path Quiz = bytes "test-sistemy-tela"
+path About = bytes "about"
+path Faq = bytes "faq"
+path Contact = bytes "contact"
+
+abbrev pub path_unique : Route → List ℕ → Type 0
+path_unique route result = (other : Route) → result ≡ path other → route ≡ other

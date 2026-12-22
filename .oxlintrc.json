@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "off"
+  },
+  "rules": {
+    "unicorn/no-new-array": "off",
+    "unicorn/no-useless-spread": "off"
+  },
+  "ignorePatterns": [
+    "*.min.js",
+    "assets/**",
+    "docs/**",
+    "guides/**",
+    ".lighthouseci/**",
+    "scripts/*/target/**"
+  ]
+}

@@ -1,0 +1,19 @@
+services:
+  olga-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: olga-mcp:production
+    container_name: olga-mcp
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HOST: "127.0.0.1"
+      PORT: "8250"
+      PUBLIC_URL: "http://osancara.com"
+    env_file: /etc/olga/mcp.env
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8250/mcp/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

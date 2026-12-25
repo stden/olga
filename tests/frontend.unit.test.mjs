@@ -467,6 +467,7 @@ describe('Frontend unit coverage for app.js and tools.js', () => {
       summary: null,
     });
     const nonCardTarget = new MockElement('section', { id: 'daily' });
+    const header = new MockElement('header', { className: 'site-header' });
 
     const linkTop = new MockElement('a', { attrs: { href: '#' }, hash: '#' });
     const linkDaily = new MockElement('a', { attrs: { href: '#daily' }, hash: '#daily' });
@@ -514,6 +515,7 @@ describe('Frontend unit coverage for app.js and tools.js', () => {
         card3,
         card4,
         nonCardTarget,
+        header,
         linkTop,
         linkDaily,
         linkMissing,

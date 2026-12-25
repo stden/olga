@@ -30,7 +30,7 @@ pub fn fingerprint(content: impl AsRef<[u8]>) -> String {
 }
 
 mod css;
-pub use css::build_css;
+pub use css::{build_css, minify_standalone};
 pub mod images;
 
 /// Compile each literal once, including patterns used on every page of the catalog.

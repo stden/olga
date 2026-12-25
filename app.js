@@ -3,6 +3,9 @@
   if (document.querySelector('[data-lazy-media-play], audio[data-src], video[data-src], iframe[data-src]')) {
     import('./scripts/lazy-media.js');
   }
+  if (document.querySelector('.site-header')) {
+    import('./scripts/holiday.js');
+  }
 
 
   const searchInput = document.getElementById("catalog-search");

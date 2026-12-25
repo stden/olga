@@ -31,6 +31,34 @@ impl<'i> Visitor<'i> for UnusedSelectors<'_> {
     }
 }
 
+fn parse_stylesheet<'a>(css: &'a str, filename: &str) -> Result<StyleSheet<'a>> {
+    StyleSheet::parse(
+        css,
+        ParserOptions {
+            filename: filename.to_owned(),
+            ..Default::default()
+        },
+    )
+    .map_err(|error| anyhow!("{error}"))
+}
+
+fn finish_minify(mut sheet: StyleSheet<'_>, unused: HashSet<String>) -> Vec<u8> {
+    sheet
+        .minify(MinifyOptions {
+            unused_symbols: unused,
+            ..Default::default()
+        })
+        .expect("only custom media queries can fail, and they are not enabled");
+    sheet
+        .to_css(PrinterOptions {
+            minify: true,
+            ..Default::default()
+        })
+        .expect("only CSS modules and URL dependencies can fail, and they are not enabled")
+        .code
+        .into_bytes()
+}
+
 fn minify<'a>(
     css: &str,
     pages: impl IntoIterator<Item = &'a str>,
@@ -42,33 +70,19 @@ fn minify<'a>(
             used.extend(captures[1].split_whitespace().map(str::to_owned));
         }
     }
-    let mut sheet = StyleSheet::parse(
-        css,
-        ParserOptions {
-            filename: "style.css".to_owned(),
-            ..Default::default()
-        },
-    )
-    .map_err(|error| anyhow!("{error}"))?;
+    let mut sheet = parse_stylesheet(css, "style.css")?;
     let mut selectors = UnusedSelectors {
         used: &used,
         unused: HashSet::new(),
     };
     let Ok(()) = sheet.visit(&mut selectors);
-    sheet
-        .minify(MinifyOptions {
-            unused_symbols: selectors.unused,
-            ..Default::default()
-        })
-        .expect("only custom media queries can fail, and they are not enabled");
-    Ok(sheet
-        .to_css(PrinterOptions {
-            minify: true,
-            ..Default::default()
-        })
-        .expect("only CSS modules and URL dependencies can fail, and they are not enabled")
-        .code
-        .into_bytes())
+    Ok(finish_minify(sheet, selectors.unused))
+}
+
+/// Minify a standalone stylesheet without stripping dynamically added selectors.
+pub fn minify_standalone(css: &str) -> Result<Vec<u8>> {
+    let sheet = parse_stylesheet(css, "holiday.css")?;
+    Ok(finish_minify(sheet, HashSet::new()))
 }
 
 /// Keep classes created at runtime on both pages, and include form styles only on the homepage.
@@ -172,5 +186,11 @@ mod tests {
     fn invalid_selector_reports_the_stylesheet_name() {
         let error = minify(". {color: red}", [""], HashSet::new()).unwrap_err();
         assert!(error.to_string().contains("style.css"), "{error}");
+        let standalone = minify_standalone(".holiday-aurora{opacity:1}").unwrap();
+        assert_eq!(
+            String::from_utf8(standalone).unwrap(),
+            ".holiday-aurora{opacity:1}"
+        );
+        assert!(minify_standalone(". {color:red}").is_err());
     }
 }

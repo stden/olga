@@ -1,5 +1,5 @@
 use anyhow::{Result, ensure};
-use site_tools::{fingerprint, root, run_filter};
+use site_tools::{fingerprint, minify_standalone, root, run_filter};
 use std::{collections::HashMap, fs, path::Path, thread};
 
 enum ScriptKind {
@@ -66,25 +66,39 @@ fn scripts_from(dir: &Path, client: &HashMap<String, String>) -> Result<Scripts>
             None => fs::read_to_string(dir.join(file)),
         }
     };
-    let mut asset = |name: &str, code: MinifiedJs| {
-        let file = format!("assets/{name}-{}.js", fingerprint(&code));
+    let mut asset = |name: &str, ext: &str, code: MinifiedJs| {
+        let file = format!("assets/{name}-{}.{ext}", fingerprint(&code));
         let url = format!("/{file}");
         files.push((file, code));
         url
     };
+    let holiday_css_raw = fs::read_to_string(dir.join("scripts/holiday.css"))?;
+    let holiday_css_min =
+        String::from_utf8(minify_standalone(&holiday_css_raw)?).expect("CSS minifier writes UTF-8");
+    ensure!(
+        !holiday_css_min.is_empty(),
+        "css minifier returned empty output"
+    );
+    let holiday_css = asset("holiday", "css", MinifiedJs(holiday_css_min));
+    let holiday_source = read("scripts/holiday")?.replace("/scripts/holiday.css", &holiday_css);
     // The entry scripts embed the fingerprinted URLs of these files, so they come second.
-    let [section_meta, lazy_media, tools] = minify_all([
+    let [section_meta, lazy_media, tools, holiday] = minify_all([
         (read("scripts/section-meta")?, ScriptKind::Module),
         (read("scripts/lazy-media")?, ScriptKind::Module),
         (read("tools")?, ScriptKind::Classic),
+        (holiday_source, ScriptKind::Module),
     ])?;
     let app = read("app")?
         .replace(
             "/scripts/section-meta.js",
-            &asset("section-meta", section_meta),
+            &asset("section-meta", "js", section_meta),
         )
-        .replace("/scripts/lazy-media.js", &asset("lazy-media", lazy_media));
-    let loader = read("scripts/tools-loader")?.replace("/tools.js", &asset("tools", tools));
+        .replace(
+            "/scripts/lazy-media.js",
+            &asset("lazy-media", "js", lazy_media),
+        )
+        .replace("./scripts/holiday.js", &asset("holiday", "js", holiday));
+    let loader = read("scripts/tools-loader")?.replace("/tools.js", &asset("tools", "js", tools));
     let [bundle, loader] = minify_all([(app, ScriptKind::Classic), (loader, ScriptKind::Module)])?;
     let app = format!("/app.min.js?v={}", fingerprint(&bundle));
     let tools = format!("/tools.min.js?v={}", &fingerprint(&loader)[..10]);
@@ -101,7 +115,14 @@ mod tests {
     fn rejects_empty_output_including_a_loader_optimized_away() {
         let dir = tempfile::tempdir().unwrap();
         fs::create_dir(dir.path().join("scripts")).unwrap();
-        for file in ["app", "tools", "scripts/lazy-media", "scripts/section-meta"] {
+        fs::write(dir.path().join("scripts/holiday.css"), ".a{opacity:1}").unwrap();
+        for file in [
+            "app",
+            "tools",
+            "scripts/holiday",
+            "scripts/lazy-media",
+            "scripts/section-meta",
+        ] {
             fs::write(dir.path().join(format!("{file}.js")), "console.log(1)").unwrap();
         }
         let loader = dir.path().join("scripts/tools-loader.js");
@@ -128,7 +149,28 @@ mod tests {
     fn missing_sources_and_invalid_dependency_syntax_stop_the_build() {
         let dir = tempfile::tempdir().unwrap();
         fs::create_dir(dir.path().join("scripts")).unwrap();
+        assert_eq!(
+            scripts_from(dir.path(), &HashMap::new())
+                .err()
+                .unwrap()
+                .downcast_ref::<std::io::Error>()
+                .unwrap()
+                .kind(),
+            std::io::ErrorKind::NotFound
+        );
+        fs::write(dir.path().join("scripts/holiday.css"), ". {color:red}").unwrap();
+        assert!(scripts_from(dir.path(), &HashMap::new()).is_err());
+        fs::write(dir.path().join("scripts/holiday.css"), "").unwrap();
+        assert_eq!(
+            scripts_from(dir.path(), &HashMap::new())
+                .err()
+                .unwrap()
+                .to_string(),
+            "css minifier returned empty output"
+        );
+        fs::write(dir.path().join("scripts/holiday.css"), ".h{opacity:1}").unwrap();
         for file in [
+            "scripts/holiday",
             "scripts/section-meta",
             "scripts/lazy-media",
             "tools",
@@ -155,6 +197,16 @@ mod tests {
     fn entry_points_reference_the_fingerprinted_output_of_each_dependency() {
         let dir = tempfile::tempdir().unwrap();
         fs::create_dir(dir.path().join("scripts")).unwrap();
+        fs::write(
+            dir.path().join("scripts/holiday.css"),
+            ".holiday{opacity:1}",
+        )
+        .unwrap();
+        fs::write(
+            dir.path().join("scripts/holiday.js"),
+            "export const css = '/scripts/holiday.css'; console.log(css);",
+        )
+        .unwrap();
         for name in ["scripts/section-meta", "scripts/lazy-media", "tools"] {
             fs::write(
                 dir.path().join(format!("{name}.js")),
@@ -164,7 +216,7 @@ mod tests {
         }
         fs::write(
             dir.path().join("app.js"),
-            "import('/scripts/section-meta.js'); import('/scripts/lazy-media.js')",
+            "import('./scripts/holiday.js'); import('/scripts/section-meta.js'); import('/scripts/lazy-media.js')",
         )
         .unwrap();
         fs::write(
@@ -177,20 +229,35 @@ mod tests {
             .files
             .into_iter()
             .collect::<std::collections::HashMap<_, _>>();
-        assert_eq!(files.len(), 5);
+        assert_eq!(files.len(), 7);
         for (name, entry) in [
             ("section-meta", "app.min.js"),
             ("lazy-media", "app.min.js"),
+            ("holiday", "app.min.js"),
             ("tools", "tools.min.js"),
         ] {
             let (path, code) = files
                 .iter()
-                .find(|(path, _)| path.starts_with(&format!("assets/{name}-")))
+                .find(|(path, _)| {
+                    path.starts_with(&format!("assets/{name}-")) && path.ends_with(".js")
+                })
                 .unwrap();
-            assert!(code.0.contains(name));
             assert_eq!(path, &format!("assets/{name}-{}.js", fingerprint(code)));
             assert!(files[entry].0.contains(&format!("/{path}")));
         }
+        let (css_path, css_code) = files
+            .iter()
+            .find(|(path, _)| path.starts_with("assets/holiday-") && path.ends_with(".css"))
+            .unwrap();
+        assert_eq!(
+            css_path,
+            &format!("assets/holiday-{}.css", fingerprint(css_code))
+        );
+        let (_, holiday_js_code) = files
+            .iter()
+            .find(|(path, _)| path.starts_with("assets/holiday-") && path.ends_with(".js"))
+            .unwrap();
+        assert!(holiday_js_code.0.contains(&format!("/{css_path}")));
         assert_eq!(
             scripts.app,
             format!("/app.min.js?v={}", fingerprint(&files["app.min.js"]))

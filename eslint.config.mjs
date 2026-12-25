@@ -75,7 +75,7 @@ export default [
     ],
   },
   {
-    files: ['app.js', 'tools.js', 'scripts/home.js', 'scripts/section-meta.js', 'scripts/tools-loader.js'],
+    files: ['app.js', 'tools.js', 'scripts/holiday.js', 'scripts/home.js', 'scripts/section-meta.js', 'scripts/tools-loader.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

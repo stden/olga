@@ -270,17 +270,25 @@ fn inspect_images(
 }
 
 fn inspect_assets(root: &Path, mut refs: HashSet<String>, errors: &mut Violations) -> Result<()> {
-    for loader in ["app.min.js", "tools.min.js"] {
-        let code = fs::read_to_string(root.join(loader))?;
-        for m in re!(r"/assets/([a-z-]+-([a-f0-9]{12})\.js)").captures_iter(&code) {
+    let mut pending: Vec<String> = ["app.min.js", "tools.min.js"]
+        .into_iter()
+        .map(|loader| fs::read_to_string(root.join(loader)).with_context(|| loader.to_owned()))
+        .collect::<Result<_>>()?;
+    while let Some(code) = pending.pop() {
+        for m in re!(r"/assets/([a-z-]+-([a-f0-9]{12})\.(?:js|css))").captures_iter(&code) {
             let file = &m[1];
-            refs.insert(file.to_owned());
+            if !refs.insert(file.to_owned()) {
+                continue;
+            }
             let bytes =
                 fs::read(root.join("assets").join(file)).with_context(|| file.to_owned())?;
             errors.check(
-                fingerprint(bytes) == m[2],
+                fingerprint(&bytes) == m[2],
                 format!("Invalid fingerprint for {file}"),
             );
+            if file.ends_with(".js") {
+                pending.push(String::from_utf8_lossy(&bytes).into_owned());
+            }
         }
     }
     for entry in entries(&root.join("assets"))? {
@@ -856,6 +864,29 @@ Content-Security-Policy "style-src 'self'; script-src 'sha256-other'""#;
         fs::write(root.join("app.min.js"), "/assets/lazy-123456abcdef.js").unwrap();
         let err = inspect_assets(root, HashSet::new(), &mut errors).unwrap_err();
         assert_eq!(err.to_string(), "lazy-123456abcdef.js");
+
+        let css_bytes = b".holiday{opacity:1}";
+        let css_hash = fingerprint(css_bytes);
+        let css_name = format!("holiday-{css_hash}.css");
+        fs::write(root.join("assets").join(&css_name), css_bytes).unwrap();
+        let js_body = format!("/assets/{css_name}");
+        let js_hash = fingerprint(js_body.as_bytes());
+        let js_name = format!("holiday-{js_hash}.js");
+        fs::write(root.join("assets").join(&js_name), js_body).unwrap();
+        fs::write(
+            root.join("app.min.js"),
+            format!("/assets/{js_name} /assets/{js_name}"),
+        )
+        .unwrap();
+        fs::write(root.join("assets/a.webp"), "image").unwrap();
+        let mut transitive_errors = Violations::default();
+        inspect_assets(
+            root,
+            HashSet::from(["a.webp".into()]),
+            &mut transitive_errors,
+        )
+        .unwrap();
+        assert!(transitive_errors.0.is_empty(), "{:?}", transitive_errors.0);
         Ok(())
     }
 

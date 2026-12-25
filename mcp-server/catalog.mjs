@@ -268,7 +268,11 @@ export async function loadCatalog(origin = 'http://osancara.com') {
     labelsByCatalog.set(site.catalog, site.copy.catalog);
     return site.catalog;
   });
-  cachedEntry = { origin, promise, expires: Date.now() + 5000 };
+  cachedEntry = {
+    origin,
+    promise,
+    expires: Date.now() + Number(process.env.CATALOG_CACHE_TTL_MS || 60_000),
+  };
   try {
     return await promise;
   } catch (error) {

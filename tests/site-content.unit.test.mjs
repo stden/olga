@@ -3,8 +3,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import pg from 'pg';
 import { invalidateCatalogCache, loadCatalog, loadSiteFromDb, refreshCatalog } from '../mcp-server/catalog.mjs';
-import { databaseUrl, loadSiteContentFromDb, queryDbSearch, refreshCatalogDb } from '../mcp-server/db.mjs';
+import { closePools, databaseUrl, loadSiteContentFromDb, queryDbSearch, refreshCatalogDb } from '../mcp-server/db.mjs';
 import { renderClient } from '../mcp-server/client.mjs';
 import { createTestSchema } from './fixtures/pg.mjs';
 
@@ -126,7 +127,13 @@ test('a missing author profile rejects reads and rebuilds without overwriting th
 
 test('catalog cache shares reads, retries failures and reloads edits on invalidation or expiry', async t => {
   const { url, client } = await createTestSchema(t);
+  t.after(closePools);
   overrideDatabaseUrl(t, url);
+  const originalTtl = process.env.CATALOG_CACHE_TTL_MS;
+  t.after(() => {
+    if (originalTtl === undefined) delete process.env.CATALOG_CACHE_TTL_MS;
+    else process.env.CATALOG_CACHE_TTL_MS = originalTtl;
+  });
   invalidateCatalogCache();
   t.after(invalidateCatalogCache);
   await assert.rejects(loadCatalog(origin), { code: '42P01' });
@@ -139,10 +146,42 @@ test('catalog cache shares reads, retries failures and reloads edits on invalida
   const revised = await loadCatalog(origin);
   assert.equal(revised.author.name, 'Revised author');
   await client.query("UPDATE site_meta SET author_name = 'Updated again'");
-  const now = Date.now();
-  t.mock.method(Date, 'now', () => now + 6000);
+  const baseNow = Date.now();
+  let fakeNow = baseNow + 6000;
+  t.mock.method(Date, 'now', () => fakeNow);
+  assert.equal((await loadCatalog(origin)).author.name, 'Revised author');
+  fakeNow = baseNow + 61_000;
   assert.equal((await loadCatalog(origin)).author.name, 'Updated again');
+  process.env.CATALOG_CACHE_TTL_MS = '1000';
+  invalidateCatalogCache();
+  assert.equal((await loadCatalog(origin)).author.name, 'Updated again');
+  await client.query("UPDATE site_meta SET author_name = 'Custom TTL author'");
+  fakeNow = baseNow + 62_500;
+  assert.equal((await loadCatalog(origin)).author.name, 'Custom TTL author');
   assert.equal((await loadCatalog()).site.url, 'http://osancara.com');
+});
+
+test('database pools log asynchronous errors and reopen cleanly after closePools', async t => {
+  const { url } = await createTestSchema(t);
+  t.after(closePools);
+  await closePools();
+  const errors = [];
+  t.mock.method(console, 'error', (...args) => errors.push(args));
+  let capturedPool;
+  const origOn = pg.Pool.prototype.on;
+  t.mock.method(pg.Pool.prototype, 'on', function onPoolEvent(event, listener) {
+    if (event === 'error') capturedPool = this;
+    return origOn.call(this, event, listener);
+  });
+  await refreshCatalog(url);
+  await loadSiteContentFromDb(url);
+  assert.ok(capturedPool);
+  capturedPool.emit('error', new Error('simulated pool error'));
+  assert.equal(errors.length, 1);
+  assert.equal(errors[0][0], 'Unexpected PostgreSQL pool error:');
+  assert.equal(errors[0][1].message, 'simulated pool error');
+  await closePools();
+  assert.ok(await loadSiteContentFromDb(url));
 });
 
 test('contact changes preserve course overrides and keep tracking parameters out of handles', async t => {

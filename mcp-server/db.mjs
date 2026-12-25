@@ -9,17 +9,40 @@ export function databaseUrl(url, path) {
   return url || process.env.DATABASE_URL || readFileSync(path, 'utf8').trim();
 }
 
+const pools = new Map();
+
+function getPool(connectionString) {
+  let pool = pools.get(connectionString);
+  if (!pool) {
+    pool = new pg.Pool({
+      connectionString,
+      max: 4,
+      idleTimeoutMillis: 60_000,
+      connectionTimeoutMillis: 5000,
+      allowExitOnIdle: true,
+      application_name: 'olga-catalog',
+    });
+    pool.on('error', (err) => {
+      console.error('Unexpected PostgreSQL pool error:', err);
+    });
+    pools.set(connectionString, pool);
+  }
+  return pool;
+}
+
+export async function closePools() {
+  const active = [...pools.values()];
+  pools.clear();
+  await Promise.allSettled(active.map((pool) => pool.end()));
+}
+
 async function withClient(url, fn, path = '/etc/olga/catalog.url') {
-  const client = new pg.Client({
-    connectionString: databaseUrl(url, path),
-    connectionTimeoutMillis: 5000,
-    application_name: 'olga-catalog',
-  });
-  await client.connect();
+  const pool = getPool(databaseUrl(url, path));
+  const client = await pool.connect();
   try {
     return await fn(client);
   } finally {
-    await client.end();
+    client.release();
   }
 }
 

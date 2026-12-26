@@ -20,7 +20,7 @@ import {
   stepParticles,
 } from '../scripts/holiday.js';
 
-const ROOT_DIR = '/srv/olga';
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
 function makeDomNode(tag, { hasHeader = false, withContext = true, hasToggle = false } = {}) {
   const attrs = new Map();

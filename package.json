@@ -45,7 +45,7 @@
     "@lhci/cli": "^0.18.0",
     "@playwright/test": "1.66.1",
     "eslint": "^10.17.0",
-    "lighthouse": "^13.8.0",
+    "lighthouse": "^13.9.1",
     "oxlint": "^1.99.0",
     "playwright-core": "^1.66.1",
     "svelte": "^5.63.0",

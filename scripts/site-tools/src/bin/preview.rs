@@ -58,7 +58,7 @@ fn html_policy(body: &[u8]) -> String {
 }
 
 fn public_file(path: &str) -> bool {
-    re!(r"^/(?:assets/[A-Za-z0-9_.-]+\.(?:avif|webp|js)|(?:app|analytics|tools)\.min\.js|(?:contact-config|registration)\.js|(?:home|detail)\.min\.css|humans\.txt|favicon\.svg|(?:robots|llms|llms-full)\.txt|\.well-known/mcp/server-card\.json|sitemap\.xml)$").is_match(path)
+    re!(r"^/(?:assets/[A-Za-z0-9_.-]+\.(?:avif|css|webp|js)|(?:app|analytics|tools)\.min\.js|(?:contact-config|registration)\.js|(?:home|detail)\.min\.css|humans\.txt|favicon\.svg|(?:robots|llms|llms-full)\.txt|\.well-known/mcp/server-card\.json|sitemap\.xml)$").is_match(path)
 }
 
 fn content_type(file: &str) -> &'static str {
@@ -401,6 +401,18 @@ mod tests {
         assert_eq!(reply.status, 200);
         assert!(has_header(&reply, "Cache-Control", "immutable"));
         assert!(!has_header(&reply, "Content-Encoding", ""));
+        fs::write(base.path().join("assets/holiday-0123456789ab.css"), ".a{}").unwrap();
+        let reply = serve(
+            base.path(),
+            &HashSet::new(),
+            "GET",
+            "/assets/holiday-0123456789ab.css",
+            false,
+        )
+        .unwrap();
+        assert_eq!(reply.status, 200);
+        assert!(has_header(&reply, "Content-Type", "text/css"));
+        assert!(has_header(&reply, "Cache-Control", "immutable"));
     }
 
     #[test]

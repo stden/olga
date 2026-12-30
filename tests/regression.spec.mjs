@@ -270,8 +270,11 @@ async function checkMobileNav(page, viewport) {
   const rows = await nav.locator('a').evaluateAll(items =>
     new Set(items.map(item => item.offsetTop)).size);
   assert.ok(rows <= 2, 'Too many navigation rows at ' + viewport.width);
+  // app.js import()s holiday.js, which injects holiday.css. Neither delays the load event that
+  // waitForURL waits for, so tapping the next link at once aborts them: let each page go idle first.
   await nav.getByRole('link', { name: 'Статьи', exact: true }).tap();
   await page.waitForURL('**/articles/');
+  await page.waitForLoadState('networkidle');
   assert.equal(await page.locator('main a.hub-card').count(), 4);
   await checkOverflow(page, '/articles/ at ' + viewport.width);
   for (const link of targets) {
@@ -283,9 +286,11 @@ async function checkMobileNav(page, viewport) {
 
   await nav.getByRole('link', { name: 'Инициации', exact: true }).tap();
   await page.waitForURL('**/initiations/');
+  await page.waitForLoadState('networkidle');
   await checkOverflow(page, '/initiations/ at ' + viewport.width);
   await nav.getByRole('link', { name: 'Главная', exact: true }).tap();
   await page.waitForURL((url) => url.pathname === '/');
+  await page.waitForLoadState('networkidle');
 }
 
 async function checkHero(page, maxWidth) {

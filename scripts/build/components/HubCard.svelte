@@ -20,7 +20,10 @@
   }[kind] ?? copy.readMore);
 </script><a class="hub-card" href="/{kind}/{item.slug}/">
           {#if kind === 'lessons'}
-          <img class="cover" src="/assets/lesson-{item.slug}-640.avif" alt="" width="640" height="320" loading="lazy" decoding="async" />
+          <picture>
+            <source media="(min-width: 468px) and (max-width: 680px)" srcset="/assets/lesson-{item.slug}-640.avif" />
+            <img class="cover" src="/assets/lesson-{item.slug}-384.avif" alt="" width="384" height="192" loading="lazy" decoding="async" />
+          </picture>
           {:else if kind === 'articles'}<img class="reading-cover" src={item.image} alt="" width="720" height={item.imageHeight} decoding="async" />{:else if kind === 'initiations' && item.image}<InitiationCover {item} thumbnail />{/if}
           <span class="lesson-badge{category ? ' badge-' + category : ''}">{badge}</span>
           {#if kind === 'lessons'}<h3>{item.title}</h3>{:else}<h2>{item.title}</h2>{/if}

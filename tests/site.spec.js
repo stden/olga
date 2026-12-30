@@ -54,21 +54,19 @@ for (const [section, slugs] of Object.entries(sections)) {
         const title = await link.getByRole('heading', { level: section === 'lessons' ? 3 : 2 }).innerText();
         const slug = path.split('/').filter(Boolean).at(-1);
         const illustration = {
-          lessons: `/assets/lesson-${slug}-640.avif`,
-          initiations: `/assets/initiation-${slug}-960.avif`,
+          lessons: `/assets/lesson-${slug}-384.avif`,
+          initiations: `/assets/initiation-${slug}-384.avif`,
         }[section];
         if (illustration) {
           const thumbnail = link.locator('img');
           await expect(thumbnail).toHaveAttribute('src', illustration);
           await expect(thumbnail).toHaveAttribute('loading', 'lazy');
           await expect(thumbnail).toHaveAttribute('alt', '');
-          if (section === 'lessons') {
-            await thumbnail.scrollIntoViewIfNeeded();
-            expect(await thumbnail.evaluate(async (img) => {
-              await img.decode();
-              return [img.naturalWidth, img.naturalHeight];
-            })).toEqual([640, 320]);
-          }
+          await thumbnail.scrollIntoViewIfNeeded();
+          expect(await thumbnail.evaluate(async (img) => {
+            await img.decode();
+            return [img.naturalWidth, img.naturalHeight];
+          })).toEqual(section === 'lessons' ? [384, 192] : [384, 256]);
         }
         await link.click();
         await expect(page).toHaveURL(path);
@@ -76,7 +74,7 @@ for (const [section, slugs] of Object.entries(sections)) {
         await expect(page.locator('article.detail-card')).toBeVisible();
         if (section === 'initiations') {
           const image = page.locator('article.detail-card img');
-          await expect(image).toHaveAttribute('src', illustration);
+          await expect(image).toHaveAttribute('src', `/assets/initiation-${slug}-960.avif`);
           await expect(image).toHaveAttribute('alt', /[а-яё]+\s+[а-яё]+/i);
           expect(await image.evaluate(async (img) => {
             await img.decode();
@@ -92,6 +90,19 @@ for (const [section, slugs] of Object.entries(sections)) {
     }
   });
 }
+
+test('wide single-column lesson cards use the full-size covers', async ({ page }) => {
+  await page.setViewportSize({ width: 600, height: 800 });
+  await page.goto('/lessons/');
+  for (const slug of sections.lessons) {
+    const cover = page.locator(`main a.hub-card[href="/lessons/${slug}/"] img`);
+    await cover.scrollIntoViewIfNeeded();
+    expect(await cover.evaluate(async (img) => {
+      await img.decode();
+      return [new URL(img.currentSrc).pathname, img.naturalWidth, img.naturalHeight];
+    })).toEqual([`/assets/lesson-${slug}-640.avif`, 640, 320]);
+  }
+});
 
 test('article diagrams open at full size and have readable text on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });

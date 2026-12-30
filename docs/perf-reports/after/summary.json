@@ -1,0 +1,278 @@
+{
+  "mobileMedian": {
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 1035,
+    "lcpMs": 1052,
+    "tbtMs": 110,
+    "cls": 0,
+    "siMs": 1035,
+    "resourceSummary": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 16,
+        "transferSize": 173123
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 9,
+        "transferSize": 118065
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 3,
+        "transferSize": 28268
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 24823
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 3,
+        "transferSize": 1967
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 4,
+        "transferSize": 27695
+      }
+    ]
+  },
+  "desktopMedian": {
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 285,
+    "lcpMs": 285,
+    "tbtMs": 8,
+    "cls": 0,
+    "siMs": 285
+  },
+  "mobileRuns": [
+    {
+      "run": 3,
+      "perf": 100,
+      "fcp": 1000,
+      "lcp": 1051,
+      "tbt": 61,
+      "cls": 0
+    },
+    {
+      "run": 1,
+      "perf": 99,
+      "fcp": 1035,
+      "lcp": 1052,
+      "tbt": 110,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "perf": 99,
+      "fcp": 1023,
+      "lcp": 1053,
+      "tbt": 102,
+      "cls": 0
+    }
+  ],
+  "desktopRuns": [
+    {
+      "run": 1,
+      "perf": 100,
+      "fcp": 264,
+      "lcp": 282,
+      "tbt": 0,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "perf": 100,
+      "fcp": 285,
+      "lcp": 285,
+      "tbt": 8,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "perf": 100,
+      "fcp": 301,
+      "lcp": 301,
+      "tbt": 0,
+      "cls": 0
+    }
+  ],
+  "playwright": {
+    "mobDom": {
+      "totalElements": 697,
+      "heroSrc": "https://olga.hara.center/assets/sunset-hero-960.avif",
+      "featuredBoxes": [
+        {
+          "w": 175,
+          "h": 126
+        },
+        {
+          "w": 175,
+          "h": 126
+        },
+        {
+          "w": 175,
+          "h": 126
+        },
+        {
+          "w": 175,
+          "h": 126
+        }
+      ]
+    },
+    "requests": [
+      {
+        "url": "https://olga.hara.center/assets/sunset-hero-960.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 20468
+      },
+      {
+        "url": "https://olga.hara.center/app.min.js?v=6",
+        "status": 200,
+        "type": "script",
+        "encoding": "zstd",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 1155
+      },
+      {
+        "url": "https://olga.hara.center/",
+        "status": 200,
+        "type": "document",
+        "encoding": "zstd",
+        "cacheControl": "public, max-age=300, stale-while-revalidate=60",
+        "bytes": 112341
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-lake-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 5385
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-contact-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 5933
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-woods-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 18722
+      },
+      {
+        "url": "https://olga.hara.center/assets/contact-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 14625
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-lotus-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 5424
+      },
+      {
+        "url": "https://olga.hara.center/assets/consciousness-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 19126
+      },
+      {
+        "url": "https://olga.hara.center/assets/body-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 12830
+      },
+      {
+        "url": "https://olga.hara.center/assets/energy-400.avif",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 8323
+      },
+      {
+        "url": "https://www.clarity.ms/tag/zmgeki9mi6",
+        "status": 200,
+        "type": "script",
+        "encoding": "none",
+        "cacheControl": "no-cache, no-store",
+        "bytes": 886
+      },
+      {
+        "url": "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+        "status": 200,
+        "type": "script",
+        "encoding": "br",
+        "cacheControl": "public, max-age=86400",
+        "bytes": 74282
+      },
+      {
+        "url": "https://olga.hara.center/favicon.svg?v=2",
+        "status": 200,
+        "type": "other",
+        "encoding": "zstd",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 401
+      },
+      {
+        "url": "https://i.clarity.ms/collect",
+        "status": 204,
+        "type": "xhr",
+        "encoding": "none",
+        "cacheControl": "",
+        "bytes": 0
+      }
+    ]
+  }
+}

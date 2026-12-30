@@ -1,0 +1,77 @@
+[
+  {
+    "id": "journal",
+    "query": "Как вести дневник телесных наблюдений, чтобы отделять ощущения от предположений о них?",
+    "page": "/practices/dnevnik-nablyudeniy/"
+  },
+  {
+    "id": "first-steps",
+    "query": "С чего начать знакомство с телесными практиками, если раньше ими не занимался?",
+    "page": "/start/"
+  },
+  {
+    "id": "self-contact",
+    "query": "Какие простые упражнения помогают заметить свои ощущения и подобрать слова для их описания?",
+    "page": "/lessons/kontakt-s-soboy/"
+  },
+  {
+    "id": "body-attention",
+    "query": "Что подразумевают под телесной осознанностью и как её практиковать в повседневной жизни?",
+    "page": "/lessons/telo-mudraya-sistema/"
+  },
+  {
+    "id": "autopilot",
+    "query": "Как замечать повторяющиеся автоматические реакции и описывать их в дневнике без самооценок?",
+    "page": "/lessons/rastvorenie-programm/"
+  },
+  {
+    "id": "fascia",
+    "query": "Что в анатомии называют фасциями и как отличить это понятие от метафор в практиках внимания к телу?",
+    "page": "/lessons/fastsii-i-slepye-zony/"
+  },
+  {
+    "id": "autonomic-system",
+    "query": "Чем отличаются симпатическая и парасимпатическая части вегетативной нервной системы? Нужен краткий обзор для новичка.",
+    "page": "/lessons/nervnaya-sistema/"
+  },
+  {
+    "id": "short-pause",
+    "query": "Какие есть способы сделать короткую паузу в течение рабочего дня и обратить внимание на дыхание?",
+    "page": "/practices/bystryy-vozvrat-v-balans/"
+  },
+  {
+    "id": "breathing-pattern",
+    "query": "Что означают числа в схеме дыхания 4–7–8 и когда лучше пропустить задержку дыхания?",
+    "page": "/practices/bystryy-vozvrat-v-balans/"
+  },
+  {
+    "id": "morning-notes",
+    "query": "Как выглядит короткая утренняя практика благодарности с конкретным примером записи?",
+    "page": "/practices/utro-blagodarnosti/"
+  },
+  {
+    "id": "movement-habits",
+    "query": "Как подобрать небольшие перерывы на движение при сидячей работе и заметить, какие из них удобны?",
+    "page": "/practices/dvizhenie-i-naturalnye-tkani/"
+  },
+  {
+    "id": "comfortable-fabrics",
+    "query": "Как наблюдать за ощущением комфорта в одежде из разных тканей во время спокойного движения?",
+    "page": "/practices/dvizhenie-i-naturalnye-tkani/"
+  },
+  {
+    "id": "sensations-and-thoughts",
+    "query": "Как в упражнении на самонаблюдение отличить телесное ощущение от мысли и интерпретации?",
+    "page": "/lessons/mozg-i-soznanie/"
+  },
+  {
+    "id": "relationship-reflection",
+    "query": "Какие вопросы для саморефлексии помогут спокойно обдумать свои ожидания от отношений?",
+    "page": "/courses/cherez-otnosheniya/"
+  },
+  {
+    "id": "guided-body-practice",
+    "query": "Как выбирать образовательный курс по телесной осознанности и на что смотреть во вводных материалах?",
+    "page": "/courses/cherez-telo/"
+  }
+]

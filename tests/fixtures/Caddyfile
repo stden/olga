@@ -1,0 +1,246 @@
+# Site route and its shared snippets from the private server configuration at
+# dc16f41ccb360e24da285c343ed09d137bba1651 (config/caddy).
+# Use the release candidate’s CSP script hash, legacy guide redirect and public MCP card.
+{
+	admin off
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+(mcp_encode) {
+	encode {
+		zstd
+		gzip 6
+		minimum_length 256
+		match {
+			header Content-Type application/json*
+			header Content-Type application/problem+json*
+			header Content-Type text/plain*
+		}
+	}
+}
+
+(fast_proxy_long) {
+	header_up Upgrade {http.request.header.Upgrade}
+	header_up Connection {http.request.header.Connection}
+	header_up X-Real-IP {remote_host}
+	transport http {
+		keepalive 120s
+		keepalive_idle_conns 50
+		max_conns_per_host 200
+		dial_timeout 1s
+		response_header_timeout 10s
+		read_buffer 16KB
+		write_buffer 16KB
+	}
+}
+
+(static_cache) {
+	@static {
+		path /assets/* /*.js /*.css /*.woff2 /*.woff /*.ttf /*.png /*.jpg /*.jpeg /*.webp /*.svg /*.ico /*.gif /*.avif
+	}
+	header @static Cache-Control "public, max-age=31536000, immutable"
+	header @static Vary "Accept-Encoding"
+	@html path / /index.html /*.html
+	header @html Cache-Control "public, max-age=60, stale-while-revalidate=30, must-revalidate"
+}
+
+(seo_canonical_header) {
+	@seo_canonical_path {
+		not path /api/* /_app/* /assets/* /build/* /images/* /static/* /robots.txt /sitemap.xml /llms.txt /favicon.* *.js *.css *.png *.jpg *.jpeg *.webp *.svg *.ico *.woff2 *.json *.xml *.txt
+	}
+	header @seo_canonical_path ?Link `<https://{host}{path}>; rel="canonical"`
+}
+
+(fast_encode) {
+	encode {
+		zstd
+		# brotli (br) can be enabled when the Caddy build includes http.encoders.br
+		gzip 6
+		minimum_length 256
+	}
+}
+
+https://localhost:8443, https://olga.hara.center:8443 {
+	bind 127.0.0.1
+	tls "{$OLGA_TLS_CERT}" "{$OLGA_TLS_KEY}"
+	redir /guides/5-ezhednevnyh-praktik.pdf /#daily 302
+	# Не отдавать исходники MCP-сервера, данные, документацию и скрипты через file_server
+	@olga_discovery path /.well-known/mcp/server-card.json
+	handle @olga_discovery {
+		root * "{$OLGA_SITE_ROOT}"
+		header Access-Control-Allow-Origin "*"
+		header Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		file_server
+	}
+
+	@olga_internal path /mcp-server /mcp-server/* /scripts /scripts/* /data /data/* /node_modules /node_modules/* /eslint.config.mjs /package.json /package-lock.json /README.md
+	handle @olga_internal {
+		respond 404
+	}
+
+	# Постоянные 301-редиректы со старых адресов уроков и инициаций на ЧПУ
+	map {path} {olga_redirect} {
+		/lessons/lesson-intro /lessons/telo-mudraya-sistema/
+		/lessons/lesson-intro/ /lessons/telo-mudraya-sistema/
+		/lessons/vvodny-blok-telo-mudraya-sistema /lessons/telo-mudraya-sistema/
+		/lessons/vvodny-blok-telo-mudraya-sistema/ /lessons/telo-mudraya-sistema/
+		/lessons/lesson-contact /lessons/kontakt-s-soboy/
+		/lessons/lesson-contact/ /lessons/kontakt-s-soboy/
+		/lessons/urok-1-kontakt-s-soboy /lessons/kontakt-s-soboy/
+		/lessons/urok-1-kontakt-s-soboy/ /lessons/kontakt-s-soboy/
+		/lessons/lesson-2 /lessons/rastvorenie-programm/
+		/lessons/lesson-2/ /lessons/rastvorenie-programm/
+		/lessons/urok-2-rastvorenie-programm /lessons/rastvorenie-programm/
+		/lessons/urok-2-rastvorenie-programm/ /lessons/rastvorenie-programm/
+		/lessons/lesson-3 /lessons/energeticheskie-tsentry/
+		/lessons/lesson-3/ /lessons/energeticheskie-tsentry/
+		/lessons/urok-3-energeticheskie-tsentry /lessons/energeticheskie-tsentry/
+		/lessons/urok-3-energeticheskie-tsentry/ /lessons/energeticheskie-tsentry/
+		/lessons/lesson-4 /lessons/vnutrennyaya-sila/
+		/lessons/lesson-4/ /lessons/vnutrennyaya-sila/
+		/lessons/urok-4-vnutrennyaya-sila /lessons/vnutrennyaya-sila/
+		/lessons/urok-4-vnutrennyaya-sila/ /lessons/vnutrennyaya-sila/
+		/lessons/lesson-5 /lessons/meridiany/
+		/lessons/lesson-5/ /lessons/meridiany/
+		/lessons/urok-5-meridiany /lessons/meridiany/
+		/lessons/urok-5-meridiany/ /lessons/meridiany/
+		/lessons/lesson-6 /lessons/fastsii-i-slepye-zony/
+		/lessons/lesson-6/ /lessons/fastsii-i-slepye-zony/
+		/lessons/urok-6-fastsii-i-slepye-zony /lessons/fastsii-i-slepye-zony/
+		/lessons/urok-6-fastsii-i-slepye-zony/ /lessons/fastsii-i-slepye-zony/
+		/lessons/lesson-7 /lessons/serdtse-krov-limfa/
+		/lessons/lesson-7/ /lessons/serdtse-krov-limfa/
+		/lessons/urok-7-serdtse-krov-limfa /lessons/serdtse-krov-limfa/
+		/lessons/urok-7-serdtse-krov-limfa/ /lessons/serdtse-krov-limfa/
+		/lessons/lesson-8 /lessons/kostnaya-sistema/
+		/lessons/lesson-8/ /lessons/kostnaya-sistema/
+		/lessons/urok-8-kostnaya-sistema /lessons/kostnaya-sistema/
+		/lessons/urok-8-kostnaya-sistema/ /lessons/kostnaya-sistema/
+		/lessons/lesson-9 /lessons/gormonalnaya-sistema/
+		/lessons/lesson-9/ /lessons/gormonalnaya-sistema/
+		/lessons/urok-9-gormonalnaya-sistema /lessons/gormonalnaya-sistema/
+		/lessons/urok-9-gormonalnaya-sistema/ /lessons/gormonalnaya-sistema/
+		/lessons/lesson-10 /lessons/nervnaya-sistema/
+		/lessons/lesson-10/ /lessons/nervnaya-sistema/
+		/lessons/urok-10-nervnaya-sistema /lessons/nervnaya-sistema/
+		/lessons/urok-10-nervnaya-sistema/ /lessons/nervnaya-sistema/
+		/lessons/lesson-11 /lessons/mozg-i-soznanie/
+		/lessons/lesson-11/ /lessons/mozg-i-soznanie/
+		/lessons/urok-11-mozg-i-soznanie /lessons/mozg-i-soznanie/
+		/lessons/urok-11-mozg-i-soznanie/ /lessons/mozg-i-soznanie/
+		/lessons/lesson-12 /lessons/dnk-razgovor-s-ney/
+		/lessons/lesson-12/ /lessons/dnk-razgovor-s-ney/
+		/lessons/urok-12-dnk-razgovor-s-ney /lessons/dnk-razgovor-s-ney/
+		/lessons/urok-12-dnk-razgovor-s-ney/ /lessons/dnk-razgovor-s-ney/
+		/lessons/lesson-13 /lessons/tvorenie-lyubovyu/
+		/lessons/lesson-13/ /lessons/tvorenie-lyubovyu/
+		/lessons/urok-13-tvorenie-lyubovyu /lessons/tvorenie-lyubovyu/
+		/lessons/urok-13-tvorenie-lyubovyu/ /lessons/tvorenie-lyubovyu/
+		/initiations/initiation-1 /initiations/odukhotvorenie-materii/
+		/initiations/initiation-1/ /initiations/odukhotvorenie-materii/
+		/initiations/initiation-2 /initiations/raskrytie-serdtsa-vysshiy-aspekt/
+		/initiations/initiation-2/ /initiations/raskrytie-serdtsa-vysshiy-aspekt/
+		/initiations/initiation-3 /initiations/nastroika-rasshirennoe-soznanie/
+		/initiations/initiation-3/ /initiations/nastroika-rasshirennoe-soznanie/
+		/initiations/initiation-4 /initiations/chakrovoe-dyhanie-solntse/
+		/initiations/initiation-4/ /initiations/chakrovoe-dyhanie-solntse/
+		/initiations/initiation-5 /initiations/ognennyy-shar-vtoraya-chakra/
+		/initiations/initiation-5/ /initiations/ognennyy-shar-vtoraya-chakra/
+		/initiations/initiation-6 /initiations/chudesnye-meridiany-i-stihii/
+		/initiations/initiation-6/ /initiations/chudesnye-meridiany-i-stihii/
+		/initiations/initiation-7 /initiations/ustranenie-slepyh-zon/
+		/initiations/initiation-7/ /initiations/ustranenie-slepyh-zon/
+		/initiations/initiation-8 /initiations/raskrytie-serdtsa-ochishchenie-v-plazme/
+		/initiations/initiation-8/ /initiations/raskrytie-serdtsa-ochishchenie-v-plazme/
+		/initiations/initiation-9 /initiations/napityvanie-kostnoy-sistemy/
+		/initiations/initiation-9/ /initiations/napityvanie-kostnoy-sistemy/
+		/initiations/initiation-10 /initiations/vklyuchenie-organov/
+		/initiations/initiation-10/ /initiations/vklyuchenie-organov/
+		/initiations/initiation-11 /initiations/garmonizatsiya-nervnoy-sistemy/
+		/initiations/initiation-11/ /initiations/garmonizatsiya-nervnoy-sistemy/
+		/initiations/initiation-12 /initiations/perezapis-genotipa-tvorenie-lyubovyu/
+		/initiations/initiation-12/ /initiations/perezapis-genotipa-tvorenie-lyubovyu/
+		/initiations/space-1 /initiations/golubaya-luna/
+		/initiations/space-1/ /initiations/golubaya-luna/
+		/initiations/space-2 /initiations/annulyatsiya-obeshchaniy/
+		/initiations/space-2/ /initiations/annulyatsiya-obeshchaniy/
+		/initiations/space-3 /initiations/vstrecha-s-dvoynikom/
+		/initiations/space-3/ /initiations/vstrecha-s-dvoynikom/
+		/initiations/space-4 /initiations/nastroika-na-resursnost/
+		/initiations/space-4/ /initiations/nastroika-na-resursnost/
+		/initiations/space-5 /initiations/nastroika-na-lyubov/
+		/initiations/space-5/ /initiations/nastroika-na-lyubov/
+		default ""
+	}
+	@olga_redir expression `{olga_redirect} != ""`
+	redir @olga_redir {olga_redirect} permanent
+
+	# Локальный MCP на порту, который выделила ОС для этого запуска.
+	@olga_mcp path /mcp /mcp/*
+	handle @olga_mcp {
+		header {
+			Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "no-referrer"
+			Cross-Origin-Resource-Policy "cross-origin"
+			X-Robots-Tag "noindex, nofollow"
+			Access-Control-Allow-Origin "*"
+			Access-Control-Allow-Methods "GET, POST, DELETE, OPTIONS"
+			Access-Control-Allow-Headers "Content-Type, Authorization, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-Id"
+			Access-Control-Expose-Headers "Mcp-Session-Id, Mcp-Protocol-Version"
+			Access-Control-Max-Age "3600"
+			-Server
+			-X-Powered-By
+		}
+		@olga_mcp_options method OPTIONS
+		handle @olga_mcp_options {
+			respond 204
+		}
+		import mcp_encode
+		reverse_proxy 127.0.0.1:{$MCP_TEST_PORT} {
+			import fast_proxy_long
+			flush_interval -1
+		}
+	}
+
+	# Статический сайт
+	handle {
+		import static_cache
+		header {
+			Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+			Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-xTSjdbBH9g1HgRZJnPZcp7tbEZvdhfnWQRiZ5pSfrks=' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests"
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "SAMEORIGIN"
+			X-XSS-Protection "0"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "accelerometer=(), camera=(), display-capture=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), serial=(), usb=()"
+			Origin-Agent-Cluster "?1"
+			X-DNS-Prefetch-Control "off"
+			X-Permitted-Cross-Domain-Policies "none"
+			Cross-Origin-Opener-Policy "same-origin"
+			Cross-Origin-Embedder-Policy "unsafe-none"
+			Cross-Origin-Resource-Policy "same-site"
+			-Server
+			-X-Powered-By
+		}
+		@olga_html path / /index.html /start /start/* /articles /articles/* /courses /courses/* /lessons /lessons/* /initiations /initiations/* /practices /practices/* /about /about/* /faq /faq/* /contact /contact/*
+		header @olga_html Cache-Control "public, max-age=300, stale-while-revalidate=60"
+		import seo_canonical_header
+		@sitemap path /sitemap.xml
+		header @sitemap >Content-Type "application/xml; charset=utf-8"
+		header @sitemap Cache-Control "public, max-age=3600"
+		@robots path /robots.txt
+		header @robots >Content-Type "text/plain; charset=utf-8"
+		header @robots Cache-Control "public, max-age=3600"
+		@llms path /llms.txt
+		header @llms >Content-Type "text/markdown; charset=utf-8"
+		header @llms Cache-Control "public, max-age=3600"
+		root * "{$OLGA_SITE_ROOT}"
+		file_server {
+			hide .* *.env *.key *.pem *.crt
+		}
+		import fast_encode
+	}
+}

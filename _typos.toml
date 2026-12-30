@@ -1,0 +1,11 @@
+[files]
+extend-exclude = ["*.min.js", "assets/", "docs/perf-reports/", "package-lock.json"]
+
+[default.extend-words]
+# Transliterated Russian slugs.
+blok = "blok"
+iz = "iz"
+programm = "programm"
+# Truncated JSON literals in parser tests.
+fals = "fals"
+tru = "tru"

@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use None, Option, Some, cond, ltb, ℕ, ◌&&◌, ◌+◌, ◌-◌, ◌<◌, ◌≡◌
+
+abbrev pub neighbors : ℕ → ℕ → Option ℕ → Option ℕ → Type 0
+neighbors index len previous next =
+    (previous ≡ cond (ltb 0 index && ltb index len) (Some (index - 1)) None)
+    × (next ≡ cond (ltb (index + 1) len) (Some (index + 1)) None)
+    × ((i : ℕ) → previous ≡ Some i → (i < len) × (i + 1 ≡ index))
+    × ((i : ℕ) → next ≡ Some i → (i < len) × (i ≡ index + 1))

@@ -1,0 +1,337 @@
+{
+  "mobileMedian": {
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 942,
+    "lcpMs": 1052,
+    "tbtMs": 74,
+    "cls": 0,
+    "siMs": 942,
+    "lcpEl": "",
+    "resourceSummary": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 15,
+        "transferSize": 163715
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 9,
+        "transferSize": 108969
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 3,
+        "transferSize": 28679
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 24490
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 2,
+        "transferSize": 1577
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 3,
+        "transferSize": 27305
+      }
+    ]
+  },
+  "desktopMedian": {
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 272,
+    "lcpMs": 322,
+    "tbtMs": 0,
+    "cls": 0,
+    "siMs": 272
+  },
+  "mobileRuns": [
+    {
+      "run": 1,
+      "perf": 99,
+      "fcp": 973,
+      "lcp": 1051,
+      "tbt": 120,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "perf": 100,
+      "fcp": 942,
+      "lcp": 1052,
+      "tbt": 74,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "perf": 100,
+      "fcp": 1014,
+      "lcp": 1052,
+      "tbt": 72,
+      "cls": 0
+    }
+  ],
+  "desktopRuns": [
+    {
+      "run": 1,
+      "perf": 100,
+      "fcp": 266,
+      "lcp": 321,
+      "tbt": 0,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "perf": 100,
+      "fcp": 272,
+      "lcp": 322,
+      "tbt": 0,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "perf": 100,
+      "fcp": 265,
+      "lcp": 322,
+      "tbt": 0,
+      "cls": 0
+    }
+  ],
+  "playwright": {
+    "cssCoverage": {
+      "total": 25324,
+      "used": 18618,
+      "unusedPct": 26.5
+    },
+    "jsCoverage": [
+      {
+        "url": "https://olga.hara.center/",
+        "total": 311,
+        "used": 311,
+        "unusedPct": 0
+      },
+      {
+        "url": "https://olga.hara.center/app.js?v=5",
+        "total": 4527,
+        "used": 4527,
+        "unusedPct": 0
+      },
+      {
+        "url": "https://www.clarity.ms/tag/zmgeki9mi6",
+        "total": 886,
+        "used": 886,
+        "unusedPct": 0
+      },
+      {
+        "url": "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+        "total": 74264,
+        "used": 74264,
+        "unusedPct": 0
+      }
+    ],
+    "mobDom": {
+      "totalElements": 669,
+      "overflowX": false,
+      "heroSrc": "https://olga.hara.center/assets/sunset-hero-1440.webp",
+      "featuredBoxes": [
+        {
+          "w": 175,
+          "h": 126
+        },
+        {
+          "w": 175,
+          "h": 126
+        },
+        {
+          "w": 175,
+          "h": 126
+        },
+        {
+          "w": 175,
+          "h": 126
+        }
+      ]
+    },
+    "deskFeatured": [
+      {
+        "w": 331,
+        "h": 163
+      },
+      {
+        "w": 331,
+        "h": 163
+      },
+      {
+        "w": 331,
+        "h": 163
+      },
+      {
+        "w": 331,
+        "h": 163
+      }
+    ],
+    "requests": [
+      {
+        "url": "https://olga.hara.center/assets/sunset-hero-1440.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 72426
+      },
+      {
+        "url": "https://olga.hara.center/app.js?v=5",
+        "status": 200,
+        "type": "script",
+        "encoding": "zstd",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 1543
+      },
+      {
+        "url": "https://olga.hara.center/",
+        "status": 200,
+        "type": "document",
+        "encoding": "zstd",
+        "cacheControl": "public, max-age=300, stale-while-revalidate=60",
+        "bytes": 108306
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-contact-384.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 6394
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-lake-384.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 6692
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-woods-384.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 12452
+      },
+      {
+        "url": "https://olga.hara.center/assets/body-480.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 16832
+      },
+      {
+        "url": "https://olga.hara.center/assets/featured-lotus-384.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 6404
+      },
+      {
+        "url": "https://olga.hara.center/assets/energy-480.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 13214
+      },
+      {
+        "url": "https://olga.hara.center/assets/consciousness-480.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 29984
+      },
+      {
+        "url": "https://olga.hara.center/assets/contact-480.webp",
+        "status": 200,
+        "type": "image",
+        "encoding": "none",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 21892
+      },
+      {
+        "url": "https://www.clarity.ms/tag/zmgeki9mi6",
+        "status": 200,
+        "type": "script",
+        "encoding": "none",
+        "cacheControl": "no-cache, no-store",
+        "bytes": 886
+      },
+      {
+        "url": "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+        "status": 200,
+        "type": "script",
+        "encoding": "br",
+        "cacheControl": "public, max-age=86400",
+        "bytes": 74282
+      },
+      {
+        "url": "https://olga.hara.center/favicon.svg?v=2",
+        "status": 200,
+        "type": "other",
+        "encoding": "zstd",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "bytes": 401
+      },
+      {
+        "url": "https://u.clarity.ms/collect",
+        "status": 204,
+        "type": "xhr",
+        "encoding": "none",
+        "cacheControl": "",
+        "bytes": 0
+      },
+      {
+        "url": "https://u.clarity.ms/collect",
+        "status": 204,
+        "type": "xhr",
+        "encoding": "none",
+        "cacheControl": "",
+        "bytes": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# node:26-alpine defines the standard non-root `node` user; keep DL3066 informational.
+failure-threshold: warning

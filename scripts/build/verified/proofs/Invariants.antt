@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.slug.crate.given use slug_allowed-given
+from Rattle.slug.specs use all_allowed, slug
+from std.Path use ◌≡◌
+
+abbrev pub slug_allowed {𝓁} : slug_allowed-given {𝓁, _}
+slug_allowed = record {
+  loop-byte = λ now. all_allowed now.byte-iterator ≡ slug now.bytes.now;
+}

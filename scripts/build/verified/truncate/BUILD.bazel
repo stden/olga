@@ -1,0 +1,8 @@
+load("//:checks.bzl", "rattle_check")
+
+rattle_check(
+    name = "truncate",
+    src = "cut.rs",
+    ensures = {"ellipsis_cut": "(result ≡ specs.cut limit space) × (result ≤ limit - 1)"},
+    smoke = "ellipsis_cut(10, Some(7))",
+)

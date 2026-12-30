@@ -1,0 +1,45 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/2025-11-25/server-card.schema.json",
+  "name": "olga-hara-center",
+  "title": "Путь к СЕБЕ Настоящему — Ольга Санкара MCP",
+  "description": "Read-only MCP server and GEO knowledge API for Olga Sankara's somatic awareness, fascia, nervous system regulation, breathwork 4-7-8, and relationships courses.",
+  "version": "1.2.0",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://olga.hara.center/mcp",
+    "healthcheck": "https://olga.hara.center/mcp/health"
+  },
+  "protocolVersion": "2025-11-25",
+  "authentication": {
+    "type": "none"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    "get_course_overview",
+    "list_courses",
+    "list_lessons",
+    "get_lesson",
+    "list_initiations",
+    "list_daily_practices",
+    "search_catalog",
+    "assess_body_system",
+    "get_faq",
+    "search",
+    "fetch"
+  ],
+  "links": {
+    "homepage": "http://osancara.com/",
+    "interactive_test": "http://osancara.com/test-sistemy-tela/",
+    "llms_txt": "http://osancara.com/llms.txt",
+    "llms_full_txt": "http://osancara.com/llms-full.txt",
+    "humans_txt": "http://osancara.com/humans.txt",
+    "sitemap": "http://osancara.com/sitemap.xml",
+    "telegram_bot": "https://t.me/SankaraBot?start=guide",
+    "author_contact": "https://t.me/OljCancara"
+  },
+  "disclaimer": "Информационно-образовательные материалы о телесной осознанности и саморегуляции; не являются медицинской услугой и не заменяют консультацию врача."
+}

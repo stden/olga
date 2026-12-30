@@ -1,0 +1,6 @@
+*
+!package.json
+!package-lock.json
+!mcp-server/
+mcp-server/test.mjs
+mcp-server/setup.sql

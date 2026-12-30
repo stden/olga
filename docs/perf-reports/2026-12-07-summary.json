@@ -1,0 +1,1404 @@
+{
+  "production": {
+    "mobile": {
+      "lighthouseVersion": "13.7.0",
+      "url": "https://olga.hara.center/",
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "runs": [
+        {
+          "report": "reports/production/mobile-1.report.json",
+          "fetchTime": "2026-12-07T15:31:07.535Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 976.798,
+            "LCP": 1051.798,
+            "TBT": 15,
+            "CLS": 0,
+            "SI": 976.798
+          },
+          "bytes": {
+            "document": 24823,
+            "stylesheet": 0,
+            "script": 28303,
+            "image": 118065,
+            "third-party": 27340,
+            "font": 0,
+            "total": 172768
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "https://olga.hara.center/assets/sunset-hero-960.avif"
+          ]
+        },
+        {
+          "report": "reports/production/mobile-2.report.json",
+          "fetchTime": "2026-12-07T15:31:18.262Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 987.612,
+            "LCP": 1051.612,
+            "TBT": 48.5,
+            "CLS": 0,
+            "SI": 987.612
+          },
+          "bytes": {
+            "document": 24823,
+            "stylesheet": 0,
+            "script": 28303,
+            "image": 118065,
+            "third-party": 27340,
+            "font": 0,
+            "total": 172768
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "https://olga.hara.center/assets/sunset-hero-960.avif"
+          ]
+        },
+        {
+          "report": "reports/production/mobile-3.report.json",
+          "fetchTime": "2026-12-07T15:31:29.001Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 935.654,
+            "LCP": 1051.654,
+            "TBT": 50,
+            "CLS": 0,
+            "SI": 935.654
+          },
+          "bytes": {
+            "document": 24823,
+            "stylesheet": 0,
+            "script": 28262,
+            "image": 118065,
+            "third-party": 27299,
+            "font": 0,
+            "total": 172727
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "https://olga.hara.center/assets/sunset-hero-960.avif"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 976.798,
+          "LCP": 1051.654,
+          "TBT": 48.5,
+          "CLS": 0,
+          "SI": 976.798
+        },
+        "bytes": {
+          "document": 24823,
+          "stylesheet": 0,
+          "script": 28303,
+          "image": 118065,
+          "third-party": 27340,
+          "font": 0,
+          "total": 172768
+        }
+      }
+    },
+    "desktop": {
+      "lighthouseVersion": "13.7.0",
+      "url": "https://olga.hara.center/",
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "runs": [
+        {
+          "report": "reports/production/desktop-1.report.json",
+          "fetchTime": "2026-12-07T15:31:39.727Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 267.381,
+            "LCP": 281.381,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 267.381
+          },
+          "bytes": {
+            "document": 24823,
+            "stylesheet": 0,
+            "script": 28289,
+            "image": 105879,
+            "third-party": 27299,
+            "font": 0,
+            "total": 160568
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "https://olga.hara.center/assets/sunset-hero-1440.avif"
+          ]
+        },
+        {
+          "report": "reports/production/desktop-2.report.json",
+          "fetchTime": "2026-12-07T15:31:50.493Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 261.547,
+            "LCP": 281.547,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 261.547
+          },
+          "bytes": {
+            "document": 24823,
+            "stylesheet": 0,
+            "script": 28262,
+            "image": 105906,
+            "third-party": 27299,
+            "font": 0,
+            "total": 160568
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "https://olga.hara.center/assets/sunset-hero-1440.avif"
+          ]
+        },
+        {
+          "report": "reports/production/desktop-3.report.json",
+          "fetchTime": "2026-12-07T15:32:01.437Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 262.538,
+            "LCP": 281.538,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 262.538
+          },
+          "bytes": {
+            "document": 24823,
+            "stylesheet": 0,
+            "script": 28261,
+            "image": 105906,
+            "third-party": 27298,
+            "font": 0,
+            "total": 160567
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "https://olga.hara.center/assets/sunset-hero-1440.avif"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 262.538,
+          "LCP": 281.538,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 262.538
+        },
+        "bytes": {
+          "document": 24823,
+          "stylesheet": 0,
+          "script": 28262,
+          "image": 105906,
+          "third-party": 27299,
+          "font": 0,
+          "total": 160568
+        }
+      }
+    }
+  },
+  "before": {
+    "mobile": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5187/",
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "runs": [
+        {
+          "report": "reports/before/mobile-1.report.json",
+          "fetchTime": "2026-12-07T15:32:12.287Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 965.466,
+            "LCP": 1307.966,
+            "TBT": 24,
+            "CLS": 0,
+            "SI": 965.466
+          },
+          "bytes": {
+            "document": 24061,
+            "stylesheet": 0,
+            "script": 28478,
+            "image": 112965,
+            "third-party": 27337,
+            "font": 0,
+            "total": 166426
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5187/assets/sunset-hero-960.avif"
+          ]
+        },
+        {
+          "report": "reports/before/mobile-2.report.json",
+          "fetchTime": "2026-12-07T15:32:23.287Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 949.752,
+            "LCP": 1300.252,
+            "TBT": 3,
+            "CLS": 0,
+            "SI": 949.752
+          },
+          "bytes": {
+            "document": 24061,
+            "stylesheet": 0,
+            "script": 28437,
+            "image": 112965,
+            "third-party": 27296,
+            "font": 0,
+            "total": 166385
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5187/assets/sunset-hero-960.avif"
+          ]
+        },
+        {
+          "report": "reports/before/mobile-3.report.json",
+          "fetchTime": "2026-12-07T15:32:34.132Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 943.547,
+            "LCP": 1297.047,
+            "TBT": 3.5,
+            "CLS": 0,
+            "SI": 943.547
+          },
+          "bytes": {
+            "document": 24061,
+            "stylesheet": 0,
+            "script": 28437,
+            "image": 112965,
+            "third-party": 27296,
+            "font": 0,
+            "total": 166385
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5187/assets/sunset-hero-960.avif"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 949.752,
+          "LCP": 1300.252,
+          "TBT": 3.5,
+          "CLS": 0,
+          "SI": 949.752
+        },
+        "bytes": {
+          "document": 24061,
+          "stylesheet": 0,
+          "script": 28437,
+          "image": 112965,
+          "third-party": 27296,
+          "font": 0,
+          "total": 166385
+        }
+      }
+    },
+    "desktop": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5187/",
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "runs": [
+        {
+          "report": "reports/before/desktop-1.report.json",
+          "fetchTime": "2026-12-07T15:32:44.937Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 253.623,
+            "LCP": 347.123,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 253.623
+          },
+          "bytes": {
+            "document": 24061,
+            "stylesheet": 0,
+            "script": 28437,
+            "image": 100800,
+            "third-party": 27296,
+            "font": 0,
+            "total": 154220
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5187/assets/sunset-hero-1440.avif"
+          ]
+        },
+        {
+          "report": "reports/before/desktop-2.report.json",
+          "fetchTime": "2026-12-07T15:32:55.676Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 255.562,
+            "LCP": 348.062,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 255.562
+          },
+          "bytes": {
+            "document": 24061,
+            "stylesheet": 0,
+            "script": 28436,
+            "image": 100800,
+            "third-party": 27295,
+            "font": 0,
+            "total": 154219
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5187/assets/sunset-hero-1440.avif"
+          ]
+        },
+        {
+          "report": "reports/before/desktop-3.report.json",
+          "fetchTime": "2026-12-07T15:33:06.518Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 254.439,
+            "LCP": 347.439,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 254.439
+          },
+          "bytes": {
+            "document": 24061,
+            "stylesheet": 0,
+            "script": 28477,
+            "image": 100800,
+            "third-party": 27336,
+            "font": 0,
+            "total": 154260
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5187/assets/sunset-hero-1440.avif"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 254.439,
+          "LCP": 347.439,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 254.439
+        },
+        "bytes": {
+          "document": 24061,
+          "stylesheet": 0,
+          "script": 28437,
+          "image": 100800,
+          "third-party": 27296,
+          "font": 0,
+          "total": 154220
+        }
+      }
+    }
+  },
+  "after": {
+    "mobile": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5188/",
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "runs": [
+        {
+          "report": "reports/after/mobile-1.report.json",
+          "fetchTime": "2026-12-07T15:40:53.466Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 943.828,
+            "LCP": 1297.328,
+            "TBT": 4,
+            "CLS": 0,
+            "SI": 943.828
+          },
+          "bytes": {
+            "document": 24010,
+            "stylesheet": 0,
+            "script": 28688,
+            "image": 96633,
+            "third-party": 27297,
+            "font": 0,
+            "total": 150253
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5188/assets/sunset-hero-960.avif"
+          ]
+        },
+        {
+          "report": "reports/after/mobile-2.report.json",
+          "fetchTime": "2026-12-07T15:41:04.245Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 941.728,
+            "LCP": 1296.228,
+            "TBT": 4,
+            "CLS": 0,
+            "SI": 941.728
+          },
+          "bytes": {
+            "document": 24010,
+            "stylesheet": 0,
+            "script": 28687,
+            "image": 96633,
+            "third-party": 27296,
+            "font": 0,
+            "total": 150252
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5188/assets/sunset-hero-960.avif"
+          ]
+        },
+        {
+          "report": "reports/after/mobile-3.report.json",
+          "fetchTime": "2026-12-07T15:41:14.989Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 947.881,
+            "LCP": 1299.381,
+            "TBT": 5,
+            "CLS": 0,
+            "SI": 947.881
+          },
+          "bytes": {
+            "document": 24010,
+            "stylesheet": 0,
+            "script": 28687,
+            "image": 96633,
+            "third-party": 27296,
+            "font": 0,
+            "total": 150252
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5188/assets/sunset-hero-960.avif"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 943.828,
+          "LCP": 1297.328,
+          "TBT": 4,
+          "CLS": 0,
+          "SI": 943.828
+        },
+        "bytes": {
+          "document": 24010,
+          "stylesheet": 0,
+          "script": 28687,
+          "image": 96633,
+          "third-party": 27296,
+          "font": 0,
+          "total": 150252
+        }
+      }
+    },
+    "desktop": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5188/",
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "runs": [
+        {
+          "report": "reports/after/desktop-1.report.json",
+          "fetchTime": "2026-12-07T15:41:25.763Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 253.722,
+            "LCP": 347.222,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 253.722
+          },
+          "bytes": {
+            "document": 24010,
+            "stylesheet": 0,
+            "script": 28687,
+            "image": 100800,
+            "third-party": 27296,
+            "font": 0,
+            "total": 154419
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5188/assets/sunset-hero-1440.avif"
+          ]
+        },
+        {
+          "report": "reports/after/desktop-2.report.json",
+          "fetchTime": "2026-12-07T15:41:36.503Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 257.397,
+            "LCP": 348.897,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 257.397
+          },
+          "bytes": {
+            "document": 24010,
+            "stylesheet": 0,
+            "script": 28728,
+            "image": 100800,
+            "third-party": 27337,
+            "font": 0,
+            "total": 154460
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5188/assets/sunset-hero-1440.avif"
+          ]
+        },
+        {
+          "report": "reports/after/desktop-3.report.json",
+          "fetchTime": "2026-12-07T15:41:47.258Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 256.504,
+            "LCP": 348.504,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 256.504
+          },
+          "bytes": {
+            "document": 24010,
+            "stylesheet": 0,
+            "script": 28687,
+            "image": 100800,
+            "third-party": 27296,
+            "font": 0,
+            "total": 154419
+          },
+          "lcpNodes": [
+            "main#top > section.home-hero > picture > img.hero-photo"
+          ],
+          "requestCount": 15,
+          "hero": [
+            "http://127.0.0.1:5188/assets/sunset-hero-1440.avif"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 256.504,
+          "LCP": 348.504,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 256.504
+        },
+        "bytes": {
+          "document": 24010,
+          "stylesheet": 0,
+          "script": 28687,
+          "image": 100800,
+          "third-party": 27296,
+          "font": 0,
+          "total": 154419
+        }
+      }
+    }
+  },
+  "before-lesson": {
+    "mobile": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5187/lessons/fastsii-i-slepye-zony/",
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "runs": [
+        {
+          "report": "reports/before-lesson/mobile-1.report.json",
+          "fetchTime": "2026-12-07T15:38:30.936Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 602.001,
+            "LCP": 602.001,
+            "TBT": 14,
+            "CLS": 0,
+            "SI": 602.001
+          },
+          "bytes": {
+            "document": 10536,
+            "stylesheet": 0,
+            "script": 27019,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 38477
+          },
+          "lcpNodes": [],
+          "requestCount": 5,
+          "hero": []
+        },
+        {
+          "report": "reports/before-lesson/mobile-2.report.json",
+          "fetchTime": "2026-12-07T15:38:41.774Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 629.516,
+            "LCP": 629.516,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 629.516
+          },
+          "bytes": {
+            "document": 10536,
+            "stylesheet": 0,
+            "script": 27019,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 38477
+          },
+          "lcpNodes": [],
+          "requestCount": 5,
+          "hero": []
+        },
+        {
+          "report": "reports/before-lesson/mobile-3.report.json",
+          "fetchTime": "2026-12-07T15:38:54.741Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 601.754,
+            "LCP": 601.754,
+            "TBT": 44.5,
+            "CLS": 0,
+            "SI": 601.754
+          },
+          "bytes": {
+            "document": 10536,
+            "stylesheet": 0,
+            "script": 27019,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 38477
+          },
+          "lcpNodes": [],
+          "requestCount": 5,
+          "hero": []
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 602.001,
+          "LCP": 602.001,
+          "TBT": 14,
+          "CLS": 0,
+          "SI": 602.001
+        },
+        "bytes": {
+          "document": 10536,
+          "stylesheet": 0,
+          "script": 27019,
+          "image": 0,
+          "third-party": 27296,
+          "font": 0,
+          "total": 38477
+        }
+      }
+    },
+    "desktop": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5187/lessons/fastsii-i-slepye-zony/",
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "runs": [
+        {
+          "report": "reports/before-lesson/desktop-1.report.json",
+          "fetchTime": "2026-12-07T15:39:05.343Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 167.423,
+            "LCP": 167.423,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 167.423
+          },
+          "bytes": {
+            "document": 10536,
+            "stylesheet": 0,
+            "script": 27019,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 38477
+          },
+          "lcpNodes": [],
+          "requestCount": 5,
+          "hero": []
+        },
+        {
+          "report": "reports/before-lesson/desktop-2.report.json",
+          "fetchTime": "2026-12-07T15:39:15.791Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 166.387,
+            "LCP": 166.387,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 166.387
+          },
+          "bytes": {
+            "document": 10536,
+            "stylesheet": 0,
+            "script": 27019,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 38477
+          },
+          "lcpNodes": [],
+          "requestCount": 5,
+          "hero": []
+        },
+        {
+          "report": "reports/before-lesson/desktop-3.report.json",
+          "fetchTime": "2026-12-07T15:39:27.844Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 204.628,
+            "LCP": 204.628,
+            "TBT": 9,
+            "CLS": 0,
+            "SI": 218.6
+          },
+          "bytes": {
+            "document": 10536,
+            "stylesheet": 0,
+            "script": 27019,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 38477
+          },
+          "lcpNodes": [],
+          "requestCount": 5,
+          "hero": []
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 167.423,
+          "LCP": 167.423,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 167.423
+        },
+        "bytes": {
+          "document": 10536,
+          "stylesheet": 0,
+          "script": 27019,
+          "image": 0,
+          "third-party": 27296,
+          "font": 0,
+          "total": 38477
+        }
+      }
+    }
+  },
+  "after-lesson": {
+    "mobile": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5188/lessons/fastsii-i-slepye-zony/",
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "runs": [
+        {
+          "report": "reports/after-lesson/mobile-1.report.json",
+          "fetchTime": "2026-12-07T15:39:39.242Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 751.452,
+            "LCP": 751.452,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 751.452
+          },
+          "bytes": {
+            "document": 3771,
+            "stylesheet": 3421,
+            "script": 27679,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 35793
+          },
+          "lcpNodes": [],
+          "requestCount": 7,
+          "hero": []
+        },
+        {
+          "report": "reports/after-lesson/mobile-2.report.json",
+          "fetchTime": "2026-12-07T15:39:52.189Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 752.569,
+            "LCP": 752.569,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 752.569
+          },
+          "bytes": {
+            "document": 3771,
+            "stylesheet": 3421,
+            "script": 27720,
+            "image": 0,
+            "third-party": 27337,
+            "font": 0,
+            "total": 35834
+          },
+          "lcpNodes": [],
+          "requestCount": 7,
+          "hero": []
+        },
+        {
+          "report": "reports/after-lesson/mobile-3.report.json",
+          "fetchTime": "2026-12-07T15:40:02.632Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 750.658,
+            "LCP": 750.658,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 750.658
+          },
+          "bytes": {
+            "document": 3771,
+            "stylesheet": 3421,
+            "script": 27678,
+            "image": 0,
+            "third-party": 27295,
+            "font": 0,
+            "total": 35792
+          },
+          "lcpNodes": [],
+          "requestCount": 7,
+          "hero": []
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 751.452,
+          "LCP": 751.452,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 751.452
+        },
+        "bytes": {
+          "document": 3771,
+          "stylesheet": 3421,
+          "script": 27679,
+          "image": 0,
+          "third-party": 27296,
+          "font": 0,
+          "total": 35793
+        }
+      }
+    },
+    "desktop": {
+      "lighthouseVersion": "13.7.0",
+      "url": "http://127.0.0.1:5188/lessons/fastsii-i-slepye-zony/",
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "runs": [
+        {
+          "report": "reports/after-lesson/desktop-1.report.json",
+          "fetchTime": "2026-12-07T15:40:13.103Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 248.924,
+            "LCP": 248.924,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 248.924
+          },
+          "bytes": {
+            "document": 3771,
+            "stylesheet": 3421,
+            "script": 27678,
+            "image": 0,
+            "third-party": 27295,
+            "font": 0,
+            "total": 35792
+          },
+          "lcpNodes": [],
+          "requestCount": 7,
+          "hero": []
+        },
+        {
+          "report": "reports/after-lesson/desktop-2.report.json",
+          "fetchTime": "2026-12-07T15:40:23.500Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 246.498,
+            "LCP": 246.498,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 246.498
+          },
+          "bytes": {
+            "document": 3771,
+            "stylesheet": 3421,
+            "script": 27679,
+            "image": 0,
+            "third-party": 27296,
+            "font": 0,
+            "total": 35793
+          },
+          "lcpNodes": [],
+          "requestCount": 7,
+          "hero": []
+        },
+        {
+          "report": "reports/after-lesson/desktop-3.report.json",
+          "fetchTime": "2026-12-07T15:40:33.939Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "FCP": 247.836,
+            "LCP": 247.836,
+            "TBT": 0,
+            "CLS": 0,
+            "SI": 247.836
+          },
+          "bytes": {
+            "document": 3771,
+            "stylesheet": 3421,
+            "script": 27678,
+            "image": 0,
+            "third-party": 27295,
+            "font": 0,
+            "total": 35792
+          },
+          "lcpNodes": [],
+          "requestCount": 7,
+          "hero": []
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "FCP": 247.836,
+          "LCP": 247.836,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 247.836
+        },
+        "bytes": {
+          "document": 3771,
+          "stylesheet": 3421,
+          "script": 27678,
+          "image": 0,
+          "third-party": 27295,
+          "font": 0,
+          "total": 35792
+        }
+      }
+    }
+  }
+}

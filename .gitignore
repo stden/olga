@@ -1,0 +1,7 @@
+node_modules
+.lighthouseci/
+test-results/
+scripts/*/target/
+__pycache__/
+.ruff_cache/
+.mypy_cache/

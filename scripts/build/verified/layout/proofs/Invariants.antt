@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.layout.crate.given use plan-given
+from Rattle.layout.specs use layout_order
+from RattleGenerated.Prelude use ◌++◌, ◌≡◌
+
+abbrev pub plan {𝓁} : plan-given {𝓁, _}
+plan = record {
+  loop-block = λ now. now.sections ++ layout_order now.block-iterator now.facts ≡ layout_order now.layout.now now.facts;
+}

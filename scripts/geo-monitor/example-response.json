@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "model": "offline-fixture",
+  "output": [
+    {
+      "type": "search_results",
+      "results": [
+        {"id": 1, "url": "https://example.org/reflection"},
+        {"id": 2, "url": "http://osancara.com/practices/dnevnik-nablyudeniy/"},
+        {"id": 3, "url": "http://osancara.com.example.org/"}
+      ]
+    },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {"type": "output_text", "text": "В дневнике можно кратко записать, что вы заметили и в каком контексте [1]."}
+      ]
+    }
+  ]
+}

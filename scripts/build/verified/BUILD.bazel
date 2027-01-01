@@ -1,0 +1,23 @@
+load(":checks.bzl", "rattle_check")
+
+rattle_check(
+    name = "slug",
+    src = "slug.rs",
+    ensures = {
+        "slug_byte_allowed": "result ≡ specs.allowed byte",
+        "slug_allowed": "result ≡ specs.slug bytes.now",
+    },
+    smoke = 'slug_allowed(b"course-1")',
+)
+
+filegroup(
+    name = "checks",
+    srcs = [
+        ":slug",
+        "//layout:layout",
+        "//navigation:indices",
+        "//path:path",
+        "//prune:prune",
+        "//truncate:truncate",
+    ],
+)

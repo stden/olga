@@ -1,0 +1,9 @@
+[alias]
+check-coverage = [
+    "llvm-cov", "--locked", "--include-build-script", "--summary-only", "--show-missing-lines",
+    "--fail-uncovered-lines", "0", "--fail-uncovered-functions", "0",
+]
+check-clippy = [
+    "clippy", "--locked", "--all-targets", "--", "-D", "warnings",
+    "-D", "clippy::dbg_macro", "-D", "clippy::todo", "-D", "clippy::unimplemented",
+]

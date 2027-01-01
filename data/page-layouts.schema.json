@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "lesson", "initiation", "practice"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "lesson": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 9,
+      "items": { "enum": ["theory", "howTo", "media", "benefits", "details", "related", "faq", "access", "author"] }
+    },
+    "initiation": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 7,
+      "items": { "enum": ["theory", "benefits", "whenUseful", "related", "faq", "access", "author"] }
+    },
+    "practice": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 9,
+      "items": { "enum": ["timer", "whenUseful", "howTo", "theory", "guide", "related", "faq", "author", "actions"] }
+    }
+  }
+}

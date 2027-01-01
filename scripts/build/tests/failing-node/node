@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fail only the Node process whose arguments contain $FAIL.
+case "$*" in *"$FAIL"*) exit 9 ;; esac
+PATH=$REAL_PATH exec node "$@"

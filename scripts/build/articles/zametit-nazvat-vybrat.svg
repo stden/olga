@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1194" width="480" height="1194" role="img" aria-labelledby="title desc" font-family="-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+<title id="title">Заметить, назвать, выбрать: общая закономерность двух курсов</title>
+<desc id="desc">Одно событие и два пути. На автопилоте ощущение не замечено, догадка принята за факт, следует привычная реакция, и всё повторяется. Со вниманием человек замечает ощущение, называет чувство и догадку, делает паузу и выбирает ответ. Ниже показано, как этим трём шагам учат курсы «Через тело» и «Через отношения». Ощущение само по себе не доказывает причину.</desc>
+<defs><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b3f29"/></marker><marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#356451"/></marker></defs>
+<rect width="480" height="1194" fill="#fffaf6"/>
+<text x="240" y="46" font-size="28" font-weight="700" fill="#331e29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif">Заметить, назвать, выбрать</text>
+<text x="240" y="72" font-size="15" font-weight="400" fill="#634f55" text-anchor="middle">Общая закономерность курсов</text>
+<text x="240" y="92" font-size="15" font-weight="400" fill="#634f55" text-anchor="middle">«Через тело» и «Через отношения»</text>
+<rect x="30" y="114" width="430" height="66" rx="14" fill="#fffefd" stroke="#985d2f"/>
+<text x="245" y="139" font-size="15" font-weight="700" fill="#985d2f" text-anchor="middle">Событие</text>
+<text x="245" y="163" font-size="15" font-weight="400" fill="#331e29" text-anchor="middle">Коллега просит ещё одну версию документа</text>
+<path d="M135 180V228" fill="none" stroke="#9b3f29" stroke-width="2" marker-end="url(#c)"/>
+<path d="M355 180V228" fill="none" stroke="#356451" stroke-width="2" marker-end="url(#s)"/>
+<text x="143" y="212" font-size="14" font-weight="700" fill="#9b3f29" text-anchor="start">на автопилоте</text>
+<text x="363" y="212" font-size="14" font-weight="700" fill="#356451" text-anchor="start">со вниманием</text>
+<rect x="30" y="232" width="210" height="82" rx="14" fill="#fce9dd" stroke="#9b3f29"/>
+<text x="44" y="259" font-size="16" font-weight="700" fill="#9b3f29" text-anchor="start">Ощущение прошло</text>
+<text x="44" y="281" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">мимо внимания</text>
+<rect x="30" y="342" width="210" height="82" rx="14" fill="#fce9dd" stroke="#9b3f29"/>
+<text x="44" y="369" font-size="16" font-weight="700" fill="#9b3f29" text-anchor="start">Догадка стала фактом</text>
+<text x="44" y="391" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">«Работа</text>
+<text x="44" y="410" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">не понравилась»</text>
+<rect x="30" y="492" width="210" height="82" rx="14" fill="#fce9dd" stroke="#9b3f29"/>
+<text x="44" y="519" font-size="16" font-weight="700" fill="#9b3f29" text-anchor="start">Привычная реакция</text>
+<text x="44" y="541" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Сразу начинаю</text>
+<text x="44" y="560" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">оправдываться</text>
+<rect x="250" y="232" width="210" height="82" rx="14" fill="#e4f2e9" stroke="#356451"/>
+<text x="264" y="259" font-size="16" font-weight="700" fill="#356451" text-anchor="start">1. Заметить</text>
+<text x="264" y="281" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Сжалась челюсть</text>
+<rect x="250" y="342" width="210" height="82" rx="14" fill="#e4f2e9" stroke="#356451"/>
+<text x="264" y="369" font-size="16" font-weight="700" fill="#356451" text-anchor="start">2. Назвать</text>
+<text x="264" y="391" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Чувство — досада.</text>
+<text x="264" y="410" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Остальное — догадка</text>
+<rect x="250" y="492" width="210" height="82" rx="14" fill="#e4f2e9" stroke="#356451"/>
+<text x="264" y="519" font-size="16" font-weight="700" fill="#356451" text-anchor="start">3. Выбрать</text>
+<text x="264" y="541" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Спросить: «Какие</text>
+<text x="264" y="560" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">правки нужны?»</text>
+<path d="M135 314V338" fill="none" stroke="#9b3f29" stroke-width="2" marker-end="url(#c)"/>
+<path d="M135 424V488" fill="none" stroke="#9b3f29" stroke-width="2" marker-end="url(#c)"/>
+<path d="M355 314V338" fill="none" stroke="#356451" stroke-width="2" marker-end="url(#s)"/>
+<path d="M355 424V442" stroke="#356451" stroke-width="2"/>
+<rect x="305" y="442" width="100" height="28" rx="14" fill="#356451" stroke="#356451"/>
+<text x="355" y="461" font-size="15" font-weight="700" fill="#fffdf9" text-anchor="middle">пауза</text>
+<path d="M355 470V488" fill="none" stroke="#356451" stroke-width="2" marker-end="url(#s)"/>
+<path d="M30 533H14V147H26" fill="none" stroke="#9b3f29" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#c)"/>
+<text x="30" y="598" font-size="14" font-weight="400" fill="#9b3f29" text-anchor="start">В похожей ситуации</text>
+<text x="30" y="617" font-size="14" font-weight="400" fill="#9b3f29" text-anchor="start">всё повторяется</text>
+<text x="250" y="598" font-size="14" font-weight="400" fill="#356451" text-anchor="start">В похожей ситуации</text>
+<text x="250" y="617" font-size="14" font-weight="400" fill="#356451" text-anchor="start">есть из чего выбирать</text>
+<text x="240" y="672" font-size="22" font-weight="700" fill="#331e29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif">Как этому учат два курса</text>
+<text x="30" y="704" font-size="15" font-weight="700" fill="#853e55" text-anchor="start">Через тело</text>
+<text x="250" y="704" font-size="15" font-weight="700" fill="#853e55" text-anchor="start">Через отношения</text>
+<rect x="20" y="718" width="440" height="100" rx="14" fill="#f9e9e5" stroke="#eadcd4"/>
+<text x="240" y="740" font-size="15" font-weight="700" fill="#853e55" text-anchor="middle">Заметить</text>
+<text x="30" y="762" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Где это отзывается</text>
+<text x="250" y="762" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Как тело откликнулось</text>
+<text x="30" y="781" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">в теле? На что я</text>
+<text x="250" y="781" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">на слова другого</text>
+<text x="30" y="800" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">опираюсь?</text>
+<text x="250" y="800" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">человека?</text>
+<rect x="20" y="826" width="440" height="100" rx="14" fill="#f9e9e5" stroke="#eadcd4"/>
+<text x="240" y="848" font-size="15" font-weight="700" fill="#853e55" text-anchor="middle">Назвать</text>
+<text x="30" y="870" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">В дневнике отдельно:</text>
+<text x="250" y="870" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">«Колесо чувств»: точное</text>
+<text x="30" y="889" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">событие, наблюдение,</text>
+<text x="250" y="889" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">слово вместо общего</text>
+<text x="30" y="908" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">предположение</text>
+<text x="250" y="908" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">«я обиделась»</text>
+<rect x="20" y="934" width="440" height="100" rx="14" fill="#f9e9e5" stroke="#eadcd4"/>
+<text x="240" y="956" font-size="15" font-weight="700" fill="#853e55" text-anchor="middle">Выбрать</text>
+<text x="30" y="978" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">«Где здесь был выбор?»</text>
+<text x="250" y="978" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Выйти из роли Контролёра</text>
+<text x="30" y="997" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Какие привычки</text>
+<text x="250" y="997" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">или Спасателя.</text>
+<text x="30" y="1016" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">хочется сохранить</text>
+<text x="250" y="1016" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">А чего хочу я?</text>
+<rect x="20" y="1050" width="440" height="86" rx="14" fill="#fcf0d7" stroke="#985d2f"/>
+<text x="34" y="1075" font-size="16" font-weight="700" fill="#985d2f" text-anchor="start">Ощущение не доказывает причину</text>
+<text x="34" y="1098" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">Плечи поднимаются от тревоги, от холода или</text>
+<text x="34" y="1118" font-size="14" font-weight="400" fill="#331e29" text-anchor="start">от неудобного стула. Это повод спросить себя.</text>
+<text x="240" y="1160" font-size="12" font-weight="400" fill="#634f55" text-anchor="middle">По материалам курсов Ольги Санкара. Не заменяет</text>
+<text x="240" y="1176" font-size="12" font-weight="400" fill="#634f55" text-anchor="middle">консультацию врача или психолога.</text>
+</svg>

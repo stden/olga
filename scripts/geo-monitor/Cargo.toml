@@ -1,0 +1,17 @@
+[package]
+name = "olga-geo-monitor"
+version = "0.1.0"
+edition = "2024"
+description = "Perplexity mention and citation reports for osancara.com"
+default-run = "olga-geo-monitor"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+jiff = { version = "1", features = ["static"] }
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls"] }
+scraper = { version = "0.29", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tempfile = "3"
+thiserror = "2"

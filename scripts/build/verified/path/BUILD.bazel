@@ -1,0 +1,13 @@
+load("//:checks.bzl", "rattle_check")
+
+rattle_check(
+    name = "path",
+    src = "route.rs",
+    ensures = {
+        "section": "result.now ≡ specs.section kind",
+        "resolve": "result ≡ specs.resolve kind slug",
+        "canonical_path": "(result ≡ specs.path route) × specs.path_unique route result",
+    },
+    smoke = 'canonical_path(Route::Lesson(Slug("topic-1")))',
+    deps = ["@rattle//library/std"],
+)

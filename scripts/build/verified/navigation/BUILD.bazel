@@ -1,0 +1,8 @@
+load("//:checks.bzl", "rattle_check")
+
+rattle_check(
+    name = "indices",
+    src = "indices.rs",
+    ensures = {"neighbor_indices": "specs.neighbors index len result.0 result.1"},
+    smoke = "neighbor_indices(1, 3)",
+)

@@ -1,0 +1,11 @@
+load("//:checks.bzl", "rattle_check")
+
+rattle_check(
+    name = "prune",
+    src = "policy.rs",
+    ensures = {
+        "managed_section": "result ≡ specs.managed section.now",
+        "prune_safe": "specs.decision section.now old new sha.now result",
+    },
+    smoke = 'prune_safe("courses", Some("digest"), None, "digest")',
+)

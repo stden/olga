@@ -1,0 +1,155 @@
+name: Performance & Regression CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/olga
+  TEST_DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/postgres
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    services: &postgres
+      postgres:
+        image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+        env:
+          POSTGRES_DB: olga
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - &setup-rust
+        name: Install the pinned Rust toolchain
+        working-directory: scripts/build
+        run: |
+          rustup toolchain install
+          echo "RUSTUP_TOOLCHAIN=$(rustup show active-toolchain | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$RUNNER_TEMP/olga-target" >> "$GITHUB_ENV"
+      - name: Install dependencies
+        run: npm ci
+      - name: Initialize the PostgreSQL catalog
+        run: npm run db:seed
+
+      - name: Build static SEO pages & minified assets
+        run: npm run build
+
+      - name: Run static checks & MCP tests
+        run: |
+          npx eslint app.js mcp-server scripts tests eslint.config.mjs
+          npm run check:site
+          npm test
+
+      - name: Enforce asset size budgets
+        run: npm run check:assets
+
+      - name: Install Caddy for the isolated HTTPS test site
+        run: |
+          curl --fail --silent --show-error --location \
+            https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz \
+            -o "$RUNNER_TEMP/caddy.tar.gz"
+          echo "5b8cb7faf8726a2028ad96a66e54e6e81e8f361bc6175e5d22bbd997cc5177fb  $RUNNER_TEMP/caddy.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/caddy-bin"
+          tar -xzf "$RUNNER_TEMP/caddy.tar.gz" -C "$RUNNER_TEMP/caddy-bin" caddy
+          echo "$RUNNER_TEMP/caddy-bin" >> "$GITHUB_PATH"
+
+      - name: Run Playwright and HTTPS integration tests
+        run: npm run test:e2e
+        env:
+          SCREENSHOT_DIR: ${{ runner.temp }}/playwright-screenshots
+
+      - name: Measure browser and MCP timings on loopback
+        run: npm run --silent benchmark > "$RUNNER_TEMP/benchmark.json"
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: local-benchmark
+          path: ${{ runner.temp }}/benchmark.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Playwright screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: playwright-screenshots
+          path: ${{ runner.temp }}/playwright-screenshots/
+          retention-days: 30
+
+  lighthouse:
+    name: Lighthouse (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    services: *postgres
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: mobile
+            config: lighthouserc.json
+          - profile: desktop
+            config: lighthouserc.desktop.json
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - *setup-rust
+      - name: Install dependencies
+        run: npm ci
+      - name: Initialize the PostgreSQL catalog
+        run: npm run db:seed
+
+      - name: Build static SEO pages & minified assets
+        run: npm run build
+
+      - name: Build preview before the Lighthouse startup timeout
+        run: cargo build --locked --manifest-path scripts/site-tools/Cargo.toml --bin preview
+
+      - name: Collect three Lighthouse reports per page
+        env:
+          CONFIG_FILE: ${{ matrix.config }}
+        run: npx lhci collect --config="$CONFIG_FILE"
+
+      - name: Check median scores, timings & transfer budgets
+        env:
+          CONFIG_FILE: ${{ matrix.config }}
+        run: npx lhci assert --config="$CONFIG_FILE"
+
+      - name: Upload Lighthouse JSON & HTML reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: lighthouse-${{ matrix.profile }}
+          path: |
+            .lighthouseci/lhr-*.json
+            .lighthouseci/lhr-*.html
+            .lighthouseci/assertion-results.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
